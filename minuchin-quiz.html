@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-/6eS1HR72E95gaJtBkbs/NfvUq5Ieg8X7zgfSRwEqyg=' 'sha256-0hlww2pX7XXcXGgiqLnRlRBrGZotyH2OAPgf3izxQ7g=' 'sha256-q1YhS3sh9fvaNHOwpaJr6EAW/8Y3V2cTHzJeRolZAAY='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-m8uULwXy4MssZ4AiAdrjhu6DGnf5j6bSHcR+bvrh718=' 'sha256-0hlww2pX7XXcXGgiqLnRlRBrGZotyH2OAPgf3izxQ7g=' 'sha256-q1YhS3sh9fvaNHOwpaJr6EAW/8Y3V2cTHzJeRolZAAY='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/webp" sizes="64x64" href="assets/brand-mark.webp">
@@ -631,6 +631,35 @@ header .ambience button[aria-pressed="true"]{background:#38B6CC;color:#001F33;bo
 @media(forced-colors:active){#quiz::after{display:none}}
 @media(prefers-reduced-motion:reduce){#quiz.brand-moving #q,#quiz.brand-moving #opts,#quiz.brand-moving #progress,#quiz.brand-moving::after{animation:none!important;transform:none!important}}
 
+
+/* Refined light palette: the original saturated brand colors serve as accents, not large competing fills. */
+@media(prefers-color-scheme:light){
+ :root{--paper:#FFFCF6;--softline:#AFCBD1;--cool:#E2F5F7;--footer-ink:#456070}
+ .reflection-card{background:#FFF4EA;color:#001F33;border:1px solid #B8D8DF;border-inline-start:6px solid #FF7F50}
+ .reflection-card::before{opacity:.28}
+ .reflection-next{background:#FFFCF6;color:#006298;border-color:#006298}
+ footer .info-panel{border-color:#AFCBD1}
+}
+
+/* Motion is confined to the chosen answer; no floating mark above Back. */
+#quiz::after,#quiz.brand-moving::after{content:none;animation:none}
+#q:focus{outline:none}
+#q:focus-visible{text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:.24em;text-decoration-thickness:2px}
+#opts .opt{isolation:isolate}
+#opts .opt.sel::after,#opts .opt:has(input:checked)::after{content:none;animation:none}
+#opts .opt.brand-ripple:is(.sel,:has(input:checked))::after{content:"";display:block;position:absolute;pointer-events:none;z-index:-1;left:50%;top:50%;width:100%;height:auto;aspect-ratio:1;margin:0;background:#FF7F50;-webkit-mask:url("assets/brand-rings.webp") center/contain no-repeat;mask:url("assets/brand-rings.webp") center/contain no-repeat;animation:answer-rings .48s ease-out both}
+@keyframes answer-rings{0%{opacity:.8;transform:translate(-50%,-50%) scale(.07)}65%{opacity:.42}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+#result .card.action-advice{border-inline-start:8px solid #38B6CC}
+@media(prefers-color-scheme:light){
+ #intro,#quiz,#result .card:first-child{border-block-start:3px solid #38B6CC}
+ #start:not(:disabled),#next:not(:disabled){background:#006298;color:#fff}
+ #opts .opt{border-color:#648590;background:#FFFCF6}
+ #opts .opt.sel,#opts .opt:has(input:checked){background:#E2F5F7;border-color:#006298;box-shadow:inset -4px 0 #38B6CC}
+ #result .card.action-advice{background:#EAF8FA;border-inline-start:8px solid #FF7F50}
+}
+@media(forced-colors:active){#q:focus-visible{text-decoration-color:Highlight}#opts .opt.brand-ripple:is(.sel,:has(input:checked))::after{content:none}#result .card.action-advice{border-inline-start-color:Highlight}}
+@media(prefers-reduced-motion:reduce){#opts .opt.brand-ripple:is(.sel,:has(input:checked))::after{content:none;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -677,7 +706,7 @@ header .ambience button[aria-pressed="true"]{background:#38B6CC;color:#001F33;bo
     <div id="bars"></div>
     <p class="mu">רוב המשפחות מערבות כמה דפוסים. הדפוס הדומיננטי מצביע על נטייה, לא על “סוג” קבוע.</p>
   </div>
-  <div class="card">
+  <div class="card action-advice">
     <h2>מה אפשר לעשות עם זה?</h2>
     <p id="rtip"></p>
     <p class="mu">אם הדפוסים גורמים למצוקה בבית, כדאי להיעזר במטפל/ת משפחתי/ת.</p>
@@ -735,7 +764,10 @@ var i=0,ans=[],orders=[],autoAdvance=false;
 function $(id){return document.getElementById(id)}
 function show(id){["intro","quiz","result"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});if(id==="quiz")$("shareBox").open=false;$("shareBox").classList.toggle("hide",id==="quiz");syncExitGuard()}
 function warnBeforeUnload(event){event.preventDefault();event.returnValue="";}
-var guardActive=false,advanceLock=0;
+var guardActive=false,advanceLock=0,pendingChoice=null;
+function cancelPendingChoice(){if(pendingChoice!==null){clearTimeout(pendingChoice);pendingChoice=null}}
+function markRipple(el){el.classList.remove("brand-ripple");void el.offsetWidth;el.classList.add("brand-ripple")}
+function allowsMotion(){return !window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!window.matchMedia("(forced-colors: active)").matches}
 function syncExitGuard(){
  var needed=ans.length>0&&!$("quiz").classList.contains("hide");
  if(needed&&!guardActive){window.addEventListener("beforeunload",warnBeforeUnload);guardActive=true}
@@ -746,6 +778,7 @@ function confirmLeave(){return !ans.length||window.confirm("חזרה למסך ה
 function focusAt(el){window.scrollTo(0,0);try{el.focus({preventScroll:true})}catch(e){el.focus()}}
 function advanceQuestion(){if(i>=Q.length||ans[i]===undefined||Date.now()<advanceLock)return;advanceLock=Date.now()+350;i++;i<Q.length?render():finish()}
 function render(){
+ cancelPendingChoice();
  var q=Q[i],options=orders[i]||(orders[i]=q[1].slice());
  $("count").textContent="שאלה "+(i+1)+" מתוך "+Q.length;
  $("prog").style.width=(i/Q.length*100)+"%";
@@ -763,7 +796,14 @@ function render(){
    button.type="button";button.className="opt"+(ans[i]===o[1]?" sel":"");
    labelText.textContent=o[0];button.appendChild(labelText);
    if(ans[i]===o[1]){var mark=document.createElement("span");mark.className="answer-mark";mark.textContent="נבחרה";button.appendChild(mark)}
-   button.addEventListener("click",function(event){if(i!==questionIndex||event.detail>1||Date.now()<advanceLock)return;ans[i]=o[1];syncExitGuard();advanceQuestion()});
+   button.addEventListener("click",function(event){
+    if(i!==questionIndex||event.detail>1||Date.now()<advanceLock||pendingChoice!==null)return;
+    ans[i]=o[1];syncExitGuard();
+    Array.prototype.forEach.call($("opts").children,function(el){el.classList.toggle("sel",el===button);el.classList.remove("brand-ripple");var previousMark=el.querySelector(".answer-mark");if(previousMark)previousMark.remove()});
+    if(allowsMotion()){
+     markRipple(button);pendingChoice=setTimeout(function(){pendingChoice=null;if(i===questionIndex&&!$("quiz").classList.contains("hide"))advanceQuestion()},240);
+    }else advanceQuestion();
+   });
    $("opts").appendChild(button);
    return;
   }
@@ -771,7 +811,7 @@ function render(){
   label.className="opt";radio.type="radio";radio.name="answer";radio.id="answer-"+i+"-"+k;radio.checked=ans[i]===o[1];
   if(radio.checked)label.classList.add("sel");
   span.textContent=o[0];label.appendChild(radio);label.appendChild(span);
-  radio.addEventListener("change",function(){ans[i]=o[1];syncExitGuard();Array.prototype.forEach.call($("opts").children,function(el){el.classList.toggle("sel",el.querySelector("input").checked)});$("next").disabled=false});
+  radio.addEventListener("change",function(){ans[i]=o[1];syncExitGuard();Array.prototype.forEach.call($("opts").children,function(el){el.classList.toggle("sel",el.querySelector("input").checked);el.classList.remove("brand-ripple")});if(allowsMotion())markRipple(label);$("next").disabled=false});
   $("opts").appendChild(label);
  });
  $("next").textContent=i===Q.length-1?"הצגת התוצאה":"לשאלה הבאה";
@@ -795,7 +835,7 @@ function finish(){
  $("prog").style.width="100%";$("progress").setAttribute("aria-valuenow",String(Q.length));$("progress").setAttribute("aria-valuetext","כל השאלות הושלמו");show("result");focusAt($("rt"));
 }
 $("start").onclick=function(){i=0;ans=[];orders=[];advanceLock=0;autoAdvance=$("auto-advance").checked;show("quiz");render()};
-$("back").onclick=function(){advanceLock=0;if(i>0){i--;render()}else{if(!confirmLeave())return;i=0;ans=[];orders=[];show("intro");focusAt(document.querySelector("#intro h1"))}};
+$("back").onclick=function(){cancelPendingChoice();advanceLock=0;if(i>0){i--;render()}else{if(!confirmLeave())return;i=0;ans=[];orders=[];show("intro");focusAt(document.querySelector("#intro h1"))}};
 $("again").onclick=function(){i=0;ans=[];orders=[];advanceLock=0;show("intro");focusAt(document.querySelector("#intro h1"))};
 $("home-link").addEventListener("click",function(event){if(!guardActive||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;if(!window.confirm("יציאה מהשאלון תמחק את התשובות. להמשיך?")){event.preventDefault();return}clearExitGuard()});
 var url="https://neti-ho.github.io/yo-quizzes/minuchin-quiz.html";

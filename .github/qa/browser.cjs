@@ -243,6 +243,35 @@ async function openPage(context,base,file) {
       }
       await view.close();
     }
+    // Verify the selected-answer ripple, keyboard focus, and automatic advance.
+    for(const reducedMotion of ["no-preference","reduce"]){
+      const view=await browser.newContext({viewport:{width:412,height:780},reducedMotion,colorScheme:"light"});
+      for(const file of pages.slice(1)){
+        const {page,problems,unexpected}=await openPage(view,base,file);
+        await page.locator("#start").click();
+        assert.equal(await page.locator("#q").evaluate(el=>getComputedStyle(el).outlineStyle),"none");
+        await page.locator("#opts input").first().check();
+        const selected=page.locator("#opts .sel").first();
+        assert.equal(await selected.evaluate(el=>getComputedStyle(el,"::after").animationName),reducedMotion==="reduce"?"none":"answer-rings");
+        assert.equal(await page.locator("#quiz").evaluate(el=>getComputedStyle(el,"::after").content),"none");
+        page.once("dialog",d=>d.accept());
+        await page.locator("#back").click();
+        await page.locator("#intro").waitFor({state:"visible"});
+        await page.locator("#auto-advance").check();
+        await page.locator("#start").click();
+        await page.locator("#opts button").first().click();
+        if(reducedMotion==="no-preference"){
+          assert.equal(await page.locator("#opts .brand-ripple").count(),1);
+          assert.equal(await page.locator("#opts .brand-ripple").evaluate(el=>getComputedStyle(el,"::after").animationName),"answer-rings");
+        }
+        await page.waitForFunction(()=>document.querySelector("#progress").getAttribute("aria-valuenow")==="1");
+        assert.equal(await page.locator("#q").evaluate(el=>getComputedStyle(el).outlineStyle),"none");
+        assert.deepEqual(problems,[],file+" ripple JS/CSP errors");
+        assert.deepEqual(unexpected,[],file+" ripple unexpected requests");
+        await page.close();
+      }
+      await view.close();
+    }
     // Verify motion is present in both directions and respects the OS preference.
     for(const reducedMotion of ["no-preference","reduce"]){
       const motion=await browser.newContext({viewport:{width:412,height:780},reducedMotion});

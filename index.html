@@ -79,6 +79,25 @@ button,input,summary{font-family:inherit}
 .action{font-weight:700}
 .hero p,.quiz p{line-height:1.5}
 @media(max-width:600px){.hero p{font-size:.94rem;line-height:1.4}.quiz p{font-size:.9rem;line-height:1.35}.theory{font-size:.8rem}.action{font-size:.94rem}.note{font-size:.8rem}}
+
+/* Larger readable type while retaining compact mobile cards. */
+.hero p{font-size:1.1875rem;line-height:1.5}
+.quiz p{font-size:1.125rem;line-height:1.45}
+.quiz h2{font-size:1.625rem;line-height:1.3}
+.theory,.eyebrow{font-size:1rem}
+.action{font-size:1.0625rem}
+.note{font-size:1rem}
+footer{font-size:.875rem}
+@media(max-width:600px){
+ h1{font-size:clamp(1.5rem,6vw,1.8rem)}
+ .hero p{font-size:1.0625rem;line-height:1.35}
+ .quiz h2{font-size:1.3125rem;line-height:1.25}
+ .quiz p{font-size:1.0625rem;line-height:1.35;margin-bottom:5px}
+ .theory,.eyebrow{font-size:.875rem;line-height:1.25}
+ .action{font-size:1rem;min-height:44px}
+ .note{font-size:.875rem}
+ footer{font-size:.8125rem}
+}
 </style>
 </head>
 <body>

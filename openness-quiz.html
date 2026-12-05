@@ -427,6 +427,41 @@ footer{flex-shrink:0;margin-top:auto}
 
 /* Display the instruction for the currently selected advance mode. */
 #advance-help{font-size:.875rem;line-height:1.4;margin:0 0 5px;padding-inline-start:calc(1.15em + 10px)}
+
+/* Stage C: a quiet, consistent visual language across the site. */
+:root{--brand-radius:12px;--control-radius:8px}
+.footer-nav>a,.footer-info>summary,#shareBox>summary{font-weight:500}
+#accessibility-notice .info-panel a{font-weight:400}
+.info-panel,.share-panel{border-radius:var(--control-radius)}
+.info-panel-head h2{font-weight:600}
+
+:root{--bg:#F9F6E9}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#001F33}}
+:root[data-theme="dark"]{--bg:#001F33}
+h1{color:var(--tx);font-weight:600}
+h2,#q{font-weight:600}
+.card{border-radius:var(--brand-radius);box-shadow:none}
+.tag{background:transparent;border:0;border-inline-start:2px solid var(--ac);border-radius:0;padding:0 8px;font-weight:500;line-height:1.35}
+button.btn{border-radius:var(--control-radius);font-weight:600}
+.btn:hover:not(:disabled){box-shadow:none}
+#opts .opt{border-width:2px;border-radius:var(--control-radius);padding-inline:15px}
+#opts .opt.sel,#opts .opt:has(input:checked){padding-inline:15px}
+#result .big{font-weight:600;font-size:2.25rem;font-variant-numeric:tabular-nums}
+#result .res .lab span:last-child{font-variant-numeric:tabular-nums;font-weight:500}
+#result .card h2{color:var(--tx)}
+#result .res:last-child{margin-bottom:0}
+.advance-choice legend{font-weight:600}
+#shareBox .share-panel-title{font-weight:600}
+@media(max-width:600px){
+ .card{border-radius:var(--brand-radius)}
+ #quiz #opts .opt,#quiz #opts .opt.sel{padding-inline:12px}
+ #result .big{font-size:2rem}
+}
+@media(forced-colors:active){
+ #opts .opt{border-color:ButtonText}
+ #opts .opt.sel,#opts .opt:has(input:checked){border-color:Highlight}
+}
+
 </style>
 </head>
 <body>

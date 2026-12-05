@@ -100,9 +100,9 @@ button.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)
 .bar{background:var(--bd);height:8px}
 .bar i{background:var(--brand-line)}
 .big{color:var(--heading)}
-#privacy-notice{background:var(--ac2)}
-#privacy-notice summary{color:var(--ac);padding:4px 0}
-#privacy-notice[open] summary{margin-bottom:10px}
+
+
+
 #shareBox{box-shadow:none}
 .qr{flex-shrink:0;border:1px solid var(--bd)}
 .clinic-footer{width:100%;max-width:720px;margin:0 auto;padding:0 20px 22px;color:var(--mu);font-size:.8rem}
@@ -144,7 +144,7 @@ h1{font-family:var(--font-title);font-weight:600}
 h2{font-family:var(--font-body);font-weight:700}
 button,input,summary{font-family:inherit}
 .tag,.opt.sel,.clinic-footer a,#shareBox>summary{font-weight:500}
-#privacy-notice summary{font-weight:700!important}
+
 .btn,.big{font-weight:700}
 #rd,#rtip{font-family:var(--font-reflection);font-weight:400;font-size:1.1rem;line-height:1.7}
 .opt{font-size:1.08rem;line-height:1.5}
@@ -164,7 +164,7 @@ button.btn{font-size:1.125rem}
 .scale{font-size:.9375rem}
 .big{font-size:2.65rem}
 #rd,#rtip{font-size:1.25rem;line-height:1.65}
-#privacy-notice{font-size:1rem!important}
+
 #shareBox .share-panel{font-size:1rem}
 .clinic-footer{font-size:.9375rem}
 @media(max-width:480px){
@@ -273,7 +273,7 @@ button.btn{font-size:1.125rem}
   <div class="card">
     <span class="tag">התוצאה שלכם</span>
     <div class="big" id="pct"></div>
-    <h1 id="rt" tabindex="-1" style="margin-top:6px"></h1>
+    <h1 id="rt" tabindex="-1" aria-describedby="pct rd" style="margin-top:6px"></h1>
     <div class="bar" style="height:12px;margin-top:10px"><i id="tot"></i></div>
     <div class="scale"><span>העדפה ליציבות</span><span>העדפה לחידוש</span></div>
     <p id="rd" style="margin-top:14px"></p>
@@ -296,7 +296,7 @@ button.btn{font-size:1.125rem}
 <footer class="clinic-footer">
   <div class="brand-rule" aria-hidden="true"></div>
   <div class="footer-row">
-    <nav class="footer-nav" aria-label="ניווט ושיתוף"><a href="index.html">חזרה לדף הבית</a><details id="shareBox">
+    <nav class="footer-nav" aria-label="ניווט, שיתוף ומידע על האתר"><a href="index.html">חזרה לדף הבית</a><details id="shareBox">
   <summary><span class="share-label">שיתוף</span></summary>
   <div class="share-panel">
     <div class="share">

@@ -105,6 +105,22 @@ footer{font-size:.875rem}
 .eyebrow::before{content:"";display:block;width:30px;height:30px;flex:none;background:url("assets/brand-inner.webp") center/contain no-repeat}
 @media(max-width:600px){.eyebrow::before{width:24px;height:24px}}
 @media(max-width:600px) and (max-height:680px){.eyebrow{display:none}}
+
+/* Stage A: native footer disclosures and keyboard access */
+.footer-nav{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 12px;white-space:normal;min-width:0}
+.footer-nav>a,.footer-info>summary,#shareBox>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;cursor:pointer;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.footer-info>summary::-webkit-details-marker{display:none}
+.footer-info>summary::after{content:"+";margin-inline-start:6px;font-weight:400}
+.footer-info[open]>summary::after{content:"−"}
+.footer-info{min-width:0;max-width:100%}
+.footer-info[open],#shareBox[open]{flex:1 0 100%;min-width:0}
+.info-panel{padding:14px 16px;border:1px solid currentColor;border-radius:10px;font-size:1rem;line-height:1.6;white-space:normal;text-align:right;overflow-wrap:anywhere}
+.info-panel h2{font-size:1.15rem;margin:0 0 10px;color:inherit}
+.info-panel p{margin:0 0 10px}.info-panel p:last-child{margin-bottom:0}
+.info-panel a{text-decoration:underline}
+.footer-info>summary:focus-visible,.info-panel a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(forced-colors:active){.footer-info>summary:focus-visible,.info-panel a:focus-visible{outline:2px solid Highlight}}
+footer .footer-nav{justify-content:flex-start}footer .footer-info>summary,footer .info-panel a{color:#F7F7EA}footer .info-panel{background:#0C3044;color:#F7F7EA;border-color:#C4D9DF}footer .copyright{display:block;text-align:left;margin-top:4px}
 </style>
 </head>
 <body>
@@ -133,6 +149,6 @@ footer{font-size:.875rem}
 </section>
 <p class="note">השאלונים נועדו להעשרה ולהתבוננות עצמית בלבד. התוצאות מחושבות בדפדפן ואינן נשלחות למפעיל האתר.</p>
 </main>
-<footer>כל הזכויות שמורות ליוסף אלישביץ ©</footer>
+<footer><nav class="footer-nav" aria-label="מידע על האתר"><details class="footer-info" id="privacy-notice"><summary>פרטיות וגילוי נאות</summary><div class="info-panel"><h2>פרטיות ושימוש בשאלונים</h2><p>האתר מופעל על ידי יוסף אלישביץ. המילוי מרצון ואינו דורש הרשמה או פרטים מזהים. התשובות והתוצאות מחושבות בזיכרון הדפדפן, אינן נשלחות למפעיל האתר ואינן נשמרות במאגר תשובות של האתר.</p><p>האתר מתארח ב-GitHub Pages וטוען גופנים באמצעות Adobe Fonts. ספקים אלה עשויים לעבד נתוני גישה טכניים בהתאם למדיניות הפרטיות שלהם: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.adobe.com/privacy/policies/adobe-fonts.html">Adobe</a>.</p><p>השיתוף מעביר קישור לשאלון ולא את התשובות או התוצאות. השאלונים נועדו להעשרה ולהתבוננות עצמית בלבד; הם אינם כלי אבחון מתוקף ואינם תחליף לייעוץ, לאבחון או לטיפול מקצועי.</p></div></details><details class="footer-info" id="accessibility-notice"><summary>נגישות</summary><div class="info-panel"><h2>נגישות האתר</h2><p>האתר כולל התאמות לניווט במקלדת, סימון מיקוד, התאמה למסכים צרים, תמיכה בקוראי מסך והפחתת תנועה בהתאם להגדרות המכשיר. בשאלונים ניתן לבחור תשובה, לחזור לשאלה קודמת ולהתקדם באמצעות כפתור ייעודי.</p><p>טרם הושלמה בדיקת נגישות ידנית מלאה, ולכן אין בהצהרה זו אישור לעמידה בתקן. ערוץ פנייה ייעודי בנושא נגישות ופרטיות טרם הוגדר.</p><p>עדכון: 5 בדצמבר 2026.</p></div></details></nav><span class="copyright">© כל הזכויות שמורות ליוסף אלישביץ</span></footer>
 </body>
 </html>

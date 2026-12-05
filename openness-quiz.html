@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-ZlmBBsJKAycoLOgowsA8FfG0CbzZLIAfupCirLwFRu4='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-yJhEKRx7kZOK7hwX55uxYJStu9yt026jHYEph6Nh+KA='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/webp" sizes="64x64" href="assets/brand-mark.webp">
@@ -100,9 +100,9 @@ button.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)
 .bar{background:var(--bd);height:8px}
 .bar i{background:var(--brand-line)}
 .big{color:var(--heading)}
-#privacy-notice{background:var(--ac2)}
-#privacy-notice summary{color:var(--ac);padding:4px 0}
-#privacy-notice[open] summary{margin-bottom:10px}
+
+
+
 #shareBox{box-shadow:none}
 .qr{flex-shrink:0;border:1px solid var(--bd)}
 .clinic-footer{width:100%;max-width:720px;margin:0 auto;padding:0 20px 22px;color:var(--mu);font-size:.8rem}
@@ -144,7 +144,7 @@ h1{font-family:var(--font-title);font-weight:600}
 h2{font-family:var(--font-body);font-weight:700}
 button,input,summary{font-family:inherit}
 .tag,.opt.sel,.clinic-footer a,#shareBox>summary{font-weight:500}
-#privacy-notice summary{font-weight:700!important}
+
 .btn,.big{font-weight:700}
 #rd,#rtip{font-family:var(--font-reflection);font-weight:400;font-size:1.1rem;line-height:1.7}
 .opt{font-size:1.08rem;line-height:1.5}
@@ -164,7 +164,7 @@ button.btn{font-size:1.125rem}
 .scale{font-size:.9375rem}
 .big{font-size:2.65rem}
 #rd,#rtip{font-size:1.25rem;line-height:1.65}
-#privacy-notice{font-size:1rem!important}
+
 #shareBox .share-panel{font-size:1rem}
 .clinic-footer{font-size:.9375rem}
 @media(max-width:480px){
@@ -201,6 +201,48 @@ button.btn{font-size:1.125rem}
 /* Retain the same brand artwork at a low opacity in dark mode. */
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{opacity:.13}}
 :root[data-theme="dark"] body::before{opacity:.13}
+
+/* Stage A: native footer disclosures and keyboard access */
+.footer-nav{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 12px;white-space:normal;min-width:0}
+.footer-nav>a,.footer-info>summary,#shareBox>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;cursor:pointer;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.footer-info>summary::-webkit-details-marker{display:none}
+.footer-info>summary::after{content:"+";margin-inline-start:6px;font-weight:400}
+.footer-info[open]>summary::after{content:"−"}
+.footer-info{min-width:0;max-width:100%}
+.footer-info[open],#shareBox[open]{flex:1 0 100%;min-width:0}
+.info-panel{padding:14px 16px;border:1px solid currentColor;border-radius:10px;font-size:1rem;line-height:1.6;white-space:normal;text-align:right;overflow-wrap:anywhere}
+.info-panel h2{font-size:1.15rem;margin:0 0 10px;color:inherit}
+.info-panel p{margin:0 0 10px}.info-panel p:last-child{margin-bottom:0}
+.info-panel a{text-decoration:underline}
+.footer-info>summary:focus-visible,.info-panel a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(forced-colors:active){.footer-info>summary:focus-visible,.info-panel a:focus-visible{outline:2px solid Highlight}}
+
+.footer-row{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.footer-row .copyright{align-self:flex-end}
+.footer-info>summary{color:var(--ac)}
+.info-panel{background:var(--ac2);color:var(--tx);border-color:var(--ac)}
+#shareBox>summary{min-height:44px}
+#shareBox>summary::before{content:none}
+#shareBox .share-panel{position:static;margin:0 0 8px;white-space:normal;box-shadow:none;max-width:100%}
+#shareBox .share-panel #url{border-color:var(--mu)}
+#qr svg{max-width:100%;height:auto}
+.quiz-progress-head{flex-wrap:wrap}
+#quiz .bar{height:8px}
+.bar{background:var(--bd);border:1px solid var(--mu);height:10px}
+.bar i{background:var(--ac)}
+#opts{border:0;margin:0;padding:0;min-width:0}
+.opt{display:flex;align-items:flex-start;gap:12px;min-width:0;border-color:var(--mu);cursor:pointer}
+.opt input[type=radio]{appearance:auto;flex:none;width:1.2em;height:1.2em;min-width:1.2em;margin:.2em 0 0;accent-color:var(--ac);direction:rtl}
+.opt span{min-width:0;overflow-wrap:anywhere}
+.opt:has(input:checked),.opt.sel{border:2px solid var(--ac);padding-inline:15.5px;background:var(--ac2)}
+.opt:focus-within{outline:2px solid var(--ac);outline-offset:3px}
+#next:disabled{opacity:1;background:var(--card);color:var(--mu);border:1px solid var(--mu);cursor:not-allowed}
+#q:focus,#rt:focus,#intro h1:focus{outline:2px solid var(--ac);outline-offset:4px}
+#url:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+#copy-status{min-height:1.5em;margin:4px 0 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(forced-colors:active){.opt:focus-within,#q:focus,#rt:focus,#intro h1:focus{outline:2px solid Highlight}.bar i{background:Highlight}}
+
 </style>
 </head>
 <body>
@@ -211,31 +253,27 @@ button.btn{font-size:1.125rem}
 <main>
 <section id="intro" class="card">
   <span class="tag">מודל חמשת הגדולים · Big Five</span>
-  <h1>עד כמה אתם פתוחים לשינויים ולחוויות חדשות?</h1>
+  <h1 tabindex="-1">עד כמה אתם פתוחים לשינויים ולחוויות חדשות?</h1>
   <p>שאלון קצר של 10 שאלות, כ־2 דקות, שבוחן את ממד ה״פתיחות לחוויה״ (Openness) במודל חמשת הגדולים: סקרנות, דמיון, רגישות אסתטית, נכונות לשינוי וגמישות מחשבתית.</p>
   <p>בחרו בכל שאלה את התשובה הקרובה ביותר לאופן שבו אתם פועלים בפועל, ולא לאופן שהייתם רוצים להיות.</p>
   <p class="mu">השאלון נועד להעשרה ולהתבוננות עצמית בלבד, ואינו כלי אבחון. אין בו תשובות נכונות או שגויות.</p>
   <button class="btn" id="start">מתחילים</button>
-  <details id="privacy-notice" style="color:var(--mu,#53606d);font-size:.85rem;line-height:1.6;border:1px solid var(--bd,#dbe3eb);border-radius:10px;margin-top:20px;padding:10px 12px">
-  <summary style="cursor:pointer;font-weight:600">גילוי נאות ופרטיות</summary>
-  <p style="margin:5px 0">השאלון נועד להעשרה, ללמידה ולהתבוננות עצמית בלבד. הוא אינו כלי אבחון פסיכולוגי מתוקף ואינו תחליף לייעוץ, לאבחון או לטיפול מקצועי.</p>
-  <p style="margin:5px 0 0">המילוי מרצון ואינו דורש פרטים מזהים. התשובות והתוצאות מחושבות בדפדפן ואינן נשלחות למפעיל האתר. ספקי האתר עשויים לקבל נתוני גישה טכניים.</p>
-
-</details>
+  
 </section>
 
 <section id="quiz" class="card hide">
   <div class="row mu quiz-progress-head"><span id="count"></span><button type="button" id="back" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>חזרה</span></button></div>
-  <div class="bar"><i id="prog"></i></div>
-  <h2 id="q" style="margin-top:16px"></h2>
-  <div id="opts"></div>
+  <div class="bar" id="progress" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="prog" aria-hidden="true"></i></div>
+  <h2 id="q" tabindex="-1" aria-describedby="count" style="margin-top:16px"></h2>
+  <div id="opts" role="radiogroup" aria-labelledby="q"></div>
+  <button type="button" class="btn" id="next" disabled>לשאלה הבאה</button>
 </section>
 
 <section id="result" class="hide">
   <div class="card">
     <span class="tag">התוצאה שלכם</span>
     <div class="big" id="pct"></div>
-    <h1 id="rt" style="margin-top:6px"></h1>
+    <h1 id="rt" tabindex="-1" aria-describedby="pct rd" style="margin-top:6px"></h1>
     <div class="bar" style="height:12px;margin-top:10px"><i id="tot"></i></div>
     <div class="scale"><span>העדפה ליציבות</span><span>העדפה לחידוש</span></div>
     <p id="rd" style="margin-top:14px"></p>
@@ -258,19 +296,19 @@ button.btn{font-size:1.125rem}
 <footer class="clinic-footer">
   <div class="brand-rule" aria-hidden="true"></div>
   <div class="footer-row">
-    <nav class="footer-nav" aria-label="ניווט ושיתוף"><a href="index.html">חזרה לדף הבית</a><details id="shareBox">
+    <nav class="footer-nav" aria-label="ניווט, שיתוף ומידע על האתר"><a href="index.html">חזרה לדף הבית</a><details id="shareBox">
   <summary><span class="share-label">שיתוף</span></summary>
   <div class="share-panel">
     <div class="share">
-    <div class="qr" id="qr"></div>
+    <div class="qr" id="qr" aria-hidden="true"></div>
     <div class="share-link">
       <p class="mu">סרקו את הקוד או העתיקו את הקישור:</p>
       <input id="url" aria-label="קישור לשאלון" readonly>
-      <button class="btn" id="copy">העתקת קישור</button>
+      <button class="btn" id="copy">העתקת קישור</button><p id="copy-status" role="status" class="mu"></p>
     </div>
   </div>
   </div>
-</details></nav>
+</details><details class="footer-info" id="privacy-notice"><summary>פרטיות וגילוי נאות</summary><div class="info-panel"><h2>פרטיות ושימוש בשאלונים</h2><p>האתר מופעל על ידי יוסף אלישביץ. המילוי מרצון ואינו דורש הרשמה או פרטים מזהים. התשובות והתוצאות מחושבות בזיכרון הדפדפן, אינן נשלחות למפעיל האתר ואינן נשמרות במאגר תשובות של האתר.</p><p>האתר מתארח ב-GitHub Pages וטוען גופנים באמצעות Adobe Fonts. ספקים אלה עשויים לעבד נתוני גישה טכניים בהתאם למדיניות הפרטיות שלהם: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.adobe.com/privacy/policies/adobe-fonts.html">Adobe</a>.</p><p>השיתוף מעביר קישור לשאלון ולא את התשובות או התוצאות. השאלונים נועדו להעשרה ולהתבוננות עצמית בלבד; הם אינם כלי אבחון מתוקף ואינם תחליף לייעוץ, לאבחון או לטיפול מקצועי.</p></div></details><details class="footer-info" id="accessibility-notice"><summary>נגישות</summary><div class="info-panel"><h2>נגישות האתר</h2><p>האתר כולל התאמות לניווט במקלדת, סימון מיקוד, התאמה למסכים צרים, תמיכה בקוראי מסך והפחתת תנועה בהתאם להגדרות המכשיר. בשאלונים ניתן לבחור תשובה, לחזור לשאלה קודמת ולהתקדם באמצעות כפתור ייעודי.</p><p>טרם הושלמה בדיקת נגישות ידנית מלאה, ולכן אין בהצהרה זו אישור לעמידה בתקן. ערוץ פנייה ייעודי בנושא נגישות ופרטיות טרם הוגדר.</p><p>עדכון: 5 בדצמבר 2026.</p></div></details></nav>
     <span class="copyright">© כל הזכויות שמורות ליוסף אלישביץ</span>
   </div>
 </footer>
@@ -295,34 +333,48 @@ var Q=[
 [4,"אתם מגלים שדעה או אמונה שלכם אינה מדויקת:",[["מעדכנים אותה בקלות, וזה לא מטריד אותי",4],["מעדכנים אחרי שבודקים לעומק",3],["מתקשים, אך אולי בסוף משנים",2],["נשארים בעמדתי",1]]],
 [4,"היחס שלכם למסורות, נהלים וגישות חדשות:",[["מעדיפים לבדוק מחדש מה נכון, גם אם זה סותר מסורת",4],["מכבדים מסורת אך פתוחים לעדכון",3],["מעדיפים לשמור על מה שנהוג",2],["מסורת וכללים קבועים הם בסיס יציב בעיניי",1]]]
 ];
-var i=0,ans=[];
+var i=0,ans=[],orders=[];
 function $(id){return document.getElementById(id)}
 function show(id){["intro","quiz","result"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});$("shareBox").classList.toggle("hide",id==="quiz")}
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function focusAt(el){window.scrollTo(0,0);el.focus()}
 function render(){
- var q=Q[i];$("count").textContent="שאלה "+(i+1)+" מתוך "+Q.length;$("prog").style.width=(i/Q.length*100)+"%";
- $("q").textContent=q[1];$("opts").innerHTML="";
- shuffle(q[2]).forEach(function(o){var b=document.createElement("button");b.className="opt"+(ans[i]===o[1]?" sel":"");b.textContent=o[0];
-  b.onclick=function(){if(b.disabled)return;ans[i]=o[1];b.classList.add("sel");Array.from($("opts").children).forEach(function(el){el.disabled=true});$("back").disabled=true;setTimeout(function(){$("back").disabled=false;i++;i<Q.length?render():finish()},180)};$("opts").appendChild(b)});
- window.scrollTo(0,0);
+ var q=Q[i],options=orders[i]||(orders[i]=shuffle(q[2]));
+ $("count").textContent="שאלה "+(i+1)+" מתוך "+Q.length;
+ $("prog").style.width=(i/Q.length*100)+"%";
+ $("progress").setAttribute("aria-valuenow",String(i));
+ $("progress").setAttribute("aria-valuetext",i+" מתוך "+Q.length+" שאלות הושלמו");
+ $("q").textContent=q[1];$("opts").textContent="";
+ options.forEach(function(o,k){
+  var label=document.createElement("label"),radio=document.createElement("input"),span=document.createElement("span");
+  label.className="opt";radio.type="radio";radio.name="answer";radio.id="answer-"+i+"-"+k;radio.checked=ans[i]===o[1];
+  if(radio.checked)label.classList.add("sel");
+  span.textContent=o[0];label.appendChild(radio);label.appendChild(span);
+  radio.addEventListener("change",function(){ans[i]=o[1];Array.from($("opts").children).forEach(function(el){el.classList.toggle("sel",el.querySelector("input").checked)});$("next").disabled=false});
+  $("opts").appendChild(label);
+ });
+ $("next").textContent=i===Q.length-1?"הצגת התוצאה":"לשאלה הבאה";
+ $("next").disabled=ans[i]===undefined;
+ focusAt($("q"));
 }
+$("next").onclick=function(){if(ans[i]===undefined)return;i++;i<Q.length?render():finish()};
 function finish(){
  var sum=0,f=[0,0,0,0,0];
  ans.forEach(function(a,k){sum+=a;f[Q[k][0]]+=a});
  var lv=L.filter(function(l){return sum<=l.max})[0],p=Math.round((sum-10)/30*100);
  $("pct").textContent=p+"%";$("rt").textContent=lv.n;$("rd").textContent=lv.d;$("rtip").textContent=lv.t;$("tot").style.width=p+"%";
  $("bars").innerHTML=F.map(function(n,k){var x=Math.round((f[k]-2)/6*100);return '<div class="res"><div class="lab"><span>'+n+'</span><span>'+x+'%</span></div><div class="bar"><i style="width:'+x+'%"></i></div></div>'}).join("");
- $("prog").style.width="100%";show("result");window.scrollTo(0,0);
+ $("prog").style.width="100%";$("progress").setAttribute("aria-valuenow",String(Q.length));$("progress").setAttribute("aria-valuetext","כל השאלות הושלמו");show("result");focusAt($("rt"));
 }
-$("start").onclick=function(){i=0;ans=[];show("quiz");render()};
-$("back").onclick=function(){if(i>0){i--;render()}else{i=0;ans=[];show("intro");window.scrollTo(0,0)}};
-$("again").onclick=function(){i=0;ans=[];show("intro");window.scrollTo(0,0)};
+$("start").onclick=function(){i=0;ans=[];orders=[];show("quiz");render()};
+$("back").onclick=function(){if(i>0){i--;render()}else{i=0;ans=[];orders=[];show("intro");focusAt(document.querySelector("#intro h1"))}};
+$("again").onclick=function(){i=0;ans=[];orders=[];show("intro");focusAt(document.querySelector("#intro h1"))};
 var url=location.href.split("#")[0];
 $("url").value=url;
 try{var qq=qrcode(0,"M");qq.addData(url);qq.make();$("qr").innerHTML=qq.createSvgTag({cellSize:4,margin:0,scalable:true});var sv=$("qr").firstChild;sv.setAttribute("width","150");sv.setAttribute("height","150")}catch(e){}
 $("copy").onclick=function(){
- var done=function(){$("copy").textContent="הועתק ✓";setTimeout(function(){$("copy").textContent="העתקת קישור"},1800)};
- try{navigator.clipboard.writeText(url).then(done,function(){$("url").select()})}catch(e){$("url").select()}
+ var done=function(){$("copy-status").textContent="הקישור הועתק."};var fallback=function(){$("url").focus();$("url").select();$("copy-status").textContent="לא ניתן להעתיק אוטומטית. הקישור מסומן להעתקה ידנית."};
+ try{navigator.clipboard.writeText(url).then(done,fallback)}catch(e){fallback()}
 };
 </script>
 </body>

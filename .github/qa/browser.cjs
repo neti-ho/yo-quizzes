@@ -68,11 +68,14 @@ async function openPage(context,base,file) {
           assert(await page.locator("#ambience-volume").isVisible());
           await width(page,file+" sound controls");
           await page.locator(".sound-settings summary").click();
-          assert.equal(await page.locator("#ambience-style option").count(),3);
+          assert.equal(await page.locator("#ambience-style option").count(),4);
           assert.equal(await page.locator("#ambience-effects").isChecked(),false);
           await page.locator("#ambience-style").selectOption("piano");
           assert.equal(await ambience.getAttribute("aria-pressed"),"true");
           await page.locator("#ambience-style").selectOption("light");
+          await page.locator("#ambience-style").selectOption("happy");
+          assert.equal(await ambience.getAttribute("aria-pressed"),"true");
+          await page.waitForTimeout(2100);
           await page.locator("#ambience-effects").check();
           await width(page,file+" expanded sound settings");
           await scan(page,file+" "+scheme+" sound settings");
@@ -239,6 +242,28 @@ async function openPage(context,base,file) {
         await page.close();
       }
       await view.close();
+    }
+    // Verify motion is present in both directions and respects the OS preference.
+    for(const reducedMotion of ["no-preference","reduce"]){
+      const motion=await browser.newContext({viewport:{width:412,height:780},reducedMotion});
+      for(const file of pages.slice(1)){
+        const {page,problems,unexpected}=await openPage(motion,base,file);
+        await page.locator("#start").click();
+        await page.locator("#opts input").first().check();
+        await page.locator("#next").click();
+        await page.waitForFunction(()=>document.querySelector("#progress").getAttribute("aria-valuenow")==="1");
+        const forward=await page.locator("#opts").evaluate(el=>getComputedStyle(el).animationName);
+        assert.equal(forward,reducedMotion==="reduce"?"none":"brand-question-in");
+        await page.locator("#back").click();
+        await page.waitForFunction(()=>document.querySelector("#progress").getAttribute("aria-valuenow")==="0");
+        const backward=await page.locator("#opts").evaluate(el=>getComputedStyle(el).animationName);
+        assert.equal(backward,reducedMotion==="reduce"?"none":"brand-question-back");
+        assert(await page.locator("#opts input").first().isChecked());
+        assert.deepEqual(problems,[],file+" motion JS/CSP errors");
+        assert.deepEqual(unexpected,[],file+" motion unexpected requests");
+        await page.close();
+      }
+      await motion.close();
     }
     const fallback=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:720}});
     for(const file of pages.slice(1)){

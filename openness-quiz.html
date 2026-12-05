@@ -468,12 +468,12 @@ button.btn{border-radius:var(--control-radius);font-weight:600}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 .result-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px 12px;margin-block:12px 0}
-.result-actions .result-home{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--ac);border-radius:var(--control-radius);color:var(--ac);font-weight:500;text-decoration:none;font-size:1rem}
-.result-actions .result-home:hover{text-decoration:underline}
-.result-actions .result-home:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.result-actions :is(.result-home,.result-other){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--ac);border-radius:var(--control-radius);color:var(--ac);font-weight:500;text-decoration:none;font-size:1rem}
+.result-actions :is(.result-home,.result-other):hover{text-decoration:underline}
+.result-actions :is(.result-home,.result-other):focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .result-actions #again{font-weight:500}
 @media(max-width:600px){.result-actions{margin-block:8px 0}.result-actions>*{flex:1 1 auto;text-align:center}}
-@media(forced-colors:active){.result-actions .result-home{border-color:LinkText;color:LinkText}.result-actions .result-home:focus-visible{outline-color:Highlight}}
+@media(forced-colors:active){.result-actions :is(.result-home,.result-other){border-color:LinkText;color:LinkText}.result-actions :is(.result-home,.result-other):focus-visible{outline-color:Highlight}}
 
 
 /* Warm brand experience: original artwork only, no external services. */
@@ -611,7 +611,7 @@ button.btn.sec,#copy.btn,#native-share.btn{background:transparent;color:var(--ac
     <p id="rtip"></p>
     <p class="mu">ציון אישי משקף נטייה בלבד: ברוב האנשים הפתיחות משתנה לפי תחום בחיים ולפי תקופה.</p>
   </div>
-  <div class="reflection-card"><h2>רגע להתבוננות</h2><p class="reflection-prompt" aria-live="polite">מה הפתיע אותי בתוצאה?</p><button type="button" class="reflection-next" hidden>קלף נוסף</button></div><div class="result-actions"><a class="result-home" href="index.html">חזרה לדף הבית</a><button type="button" class="btn sec" id="again">למלא שוב</button><a class="result-home" href="minuchin-quiz.html">לשאלון נוסף</a></div>
+  <div class="reflection-card"><h2>רגע להתבוננות</h2><p class="reflection-prompt" aria-live="polite">מה הפתיע אותי בתוצאה?</p><button type="button" class="reflection-next" hidden>קלף נוסף</button></div><div class="result-actions"><a class="result-home" href="index.html">חזרה לדף הבית</a><button type="button" class="btn sec" id="again">למלא שוב</button><a class="result-other" href="minuchin-quiz.html">לשאלון נוסף</a></div>
 </section>
 
 

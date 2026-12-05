@@ -29,7 +29,11 @@ async function openPage(context,base,file) {
   const page=await context.newPage();
   const problems=[], unexpected=[];
   page.on("pageerror",e=>problems.push(String(e)));
-  page.on("console",m=>{if(m.type()==="error" && /content security policy|refused to execute/i.test(m.text()))problems.push(m.text());});
+  page.on("console",m=>{const message=m.text();if(m.type()!=="error" || !/content security policy|refused to execute/i.test(message))return;
+    // axe inspects external stylesheets with fetch; the production CSP correctly blocks this.
+    if(message.includes("https://use.typekit.net/ebb4fin.css") && message.includes("connect-src 'none'"))return;
+    problems.push(message);
+  });
   await page.route("**/*",route=>{
     const u=new URL(route.request().url());
     if(u.origin===base || u.protocol==="data:") return route.continue();

@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 <title>שאלונים להתבוננות עצמית | יוסף אלישביץ</title>
+<link rel="stylesheet" href="https://use.typekit.net/ebb4fin.css" referrerpolicy="no-referrer">
 <style>
 :root{--blue:#006298;--cyan:#38B6CC;--ink:#001F33;--muted:#456070;--line:#CAD9D8;--surface:#F4F5F2;--bg:#F9F6E9;--soft:#E9F8FA}
 *{box-sizing:border-box}
@@ -67,6 +68,17 @@ header{padding:7px 0}
 .note{margin:9px 0 12px}
 }
 @media(prefers-reduced-motion:reduce){.quiz{transition:none}.quiz:hover,.quiz:focus-visible{transform:none}}
+
+/* Brand typography — Adobe Fonts web project. */
+:root{--font-body:"narkiss-tam",Arial,system-ui,sans-serif;--font-title:"omnes-hebrew",var(--font-body);--font-reflection:"narkiss-text-variable","narkiss-tam",Arial,sans-serif}
+body{font-family:var(--font-body);font-weight:400}
+h1{font-family:var(--font-title);font-weight:600}
+h2{font-family:var(--font-body);font-weight:700}
+button,input,summary{font-family:inherit}
+.eyebrow,.theory{font-weight:500}
+.action{font-weight:700}
+.hero p,.quiz p{line-height:1.5}
+@media(max-width:600px){.hero p{font-size:.94rem;line-height:1.4}.quiz p{font-size:.9rem;line-height:1.35}.theory{font-size:.8rem}.action{font-size:.94rem}.note{font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -93,7 +105,7 @@ header{padding:7px 0}
 <div class="action"><span>למילוי השאלון</span><span aria-hidden="true">←</span></div>
 </a>
 </section>
-<p class="note">השאלונים נועדו להעשרה ולהתבוננות עצמית בלבד. התוצאות מחושבות בדפדפן ואינן נשלחות למפעיל האתר.</p>
+<p class="note">השאלונים נועדו להעשרה ולהתבוננות עצמית בלבד. התוצאות מחושבות בדפדפן ואינן נשלחות למפעיל האתר. טעינת גופנים נעשית באמצעות Adobe Fonts.</p>
 </main>
 <footer>כל הזכויות שמורות ליוסף אלישביץ ©</footer>
 </body>

@@ -60,6 +60,12 @@ async function openPage(context,base,file) {
         await scan(page,file+" "+scheme+" intro");
         await page.locator("#accessibility-notice summary").click();
         assert(await page.locator("#accessibility-notice .info-panel").isVisible());
+        const disclosureLayout=await page.locator("#accessibility-notice").evaluate(box=>{
+          const summary=box.querySelector("summary"),panel=box.querySelector(".info-panel"),heading=panel.querySelector("h2"),close=panel.querySelector(".panel-close");
+          const b=box.getBoundingClientRect(),s=summary.getBoundingClientRect(),p=panel.getBoundingClientRect();
+          return {rtl:getComputedStyle(box).direction==="rtl",summaryAtRight:Math.abs(b.right-s.right)<=2,panelBelow:p.top>=s.bottom-2,headingAtRight:heading.getBoundingClientRect().right>=close.getBoundingClientRect().right};
+        });
+        assert.deepEqual(disclosureLayout,{rtl:true,summaryAtRight:true,panelBelow:true,headingAtRight:true},file+" disclosure must open from the RTL start edge");
         await width(page,file+" disclosure");
         await scan(page,file+" "+scheme+" disclosure");
         const contact=page.locator("#accessibility-notice a");

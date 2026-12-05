@@ -218,6 +218,28 @@ footer{flex-shrink:0;margin-top:auto}
  footer{padding:5px 12px calc(6px + env(safe-area-inset-bottom,0px));font-size:.8125rem}
  footer .copyright{margin-top:0;line-height:1.3}
 }
+
+/* Stage C: a quiet, consistent visual language across the site. */
+:root{--brand-radius:12px;--control-radius:8px}
+.footer-nav>a,.footer-info>summary,#shareBox>summary{font-weight:500}
+#accessibility-notice .info-panel a{font-weight:400}
+.info-panel,.share-panel{border-radius:var(--control-radius)}
+.info-panel-head h2{font-weight:600}
+
+h1{font-weight:600}
+.quiz h2{font-weight:600}
+.hero{border-radius:var(--brand-radius)}
+.quiz{border-radius:var(--brand-radius);box-shadow:none;transition:border-color .15s}
+.quiz:hover,.quiz:focus-visible{box-shadow:none;border-color:var(--blue)}
+.symbol{border-radius:var(--control-radius)}
+.action{border-radius:var(--control-radius);font-weight:600}
+footer{background:var(--bg);color:var(--muted);border-top:2px solid var(--cyan);padding-block:10px}
+footer .footer-info>summary,footer .info-panel a{color:var(--blue)}
+footer .info-panel{background:var(--soft);color:var(--ink);border-color:var(--blue)}
+footer .footer-nav{gap:0 8px}
+@media(max-width:600px){footer{padding-block:5px calc(6px + env(safe-area-inset-bottom,0px))}}
+@media(forced-colors:active){footer .info-panel{border-color:CanvasText}.quiz:focus-visible{outline:3px solid Highlight}}
+
 </style>
 </head>
 <body>

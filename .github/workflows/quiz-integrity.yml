@@ -1,0 +1,27 @@
+name: Quiz integrity and accessibility
+on:
+  push:
+    branches: [main, stage-ab-hardening]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Static integrity and history checks
+        run: python3 .github/qa/check.py
+      - name: Install isolated browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quiz-qa" --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1 axe-core@4.11.0
+          node "$RUNNER_TEMP/quiz-qa/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Browser regression and WCAG checks
+        run: |
+          NODE_PATH="$RUNNER_TEMP/quiz-qa/node_modules" node .github/qa/browser.cjs

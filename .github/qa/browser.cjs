@@ -58,6 +58,29 @@ async function openPage(context,base,file) {
         assert.equal(await page.evaluate(()=>document.activeElement.id),"main-content");
         await width(page,file+" "+scheme);
         await scan(page,file+" "+scheme+" intro");
+        const ambience=page.locator("#ambience-toggle");
+        assert.equal(await ambience.getAttribute("aria-pressed"),"false");
+        assert(await page.locator("#ambience-volume").isHidden());
+        assert.equal(await page.locator("footer .footer-info>summary").first().evaluate(el=>getComputedStyle(el).textDecorationLine),"none");
+        if(await ambience.isVisible()){
+          await ambience.click();
+          await page.waitForFunction(()=>document.getElementById("ambience-toggle").getAttribute("aria-pressed")==="true");
+          assert(await page.locator("#ambience-volume").isVisible());
+          await width(page,file+" sound controls");
+          await ambience.click();
+          assert.equal(await ambience.getAttribute("aria-pressed"),"false");
+          assert(await page.locator("#ambience-volume").isHidden());
+        }
+        if(file==="index.html"){
+          await page.locator("#reflection-notice summary").click();
+          const prompt=page.locator("#reflection-notice .reflection-prompt");
+          const original=await prompt.textContent();
+          await page.locator("#reflection-notice .reflection-next").click();
+          assert.notEqual(await prompt.textContent(),original);
+          await scan(page,file+" "+scheme+" reflection");
+          await page.locator("#reflection-notice .panel-close").click();
+          await page.waitForFunction(()=>!document.querySelector("#reflection-notice").open);
+        }
         await page.locator("#accessibility-notice summary").click();
         assert(await page.locator("#accessibility-notice .info-panel").isVisible());
         const disclosureLayout=await page.locator("#accessibility-notice").evaluate(box=>{
@@ -91,6 +114,8 @@ async function openPage(context,base,file) {
           await page.locator("#opts input").first().focus();
           await page.keyboard.press("Space");
           assert(await page.locator("#opts input").first().isChecked());
+          assert.equal(await page.locator("#progress .brand-step").count(),10);
+          assert(await page.locator("#progress .brand-step").first().evaluate(el=>getComputedStyle(el).backgroundImage.includes("brand-rings.webp")));
           await scan(page,file+" "+scheme+" question");
           // Open the external contact destination in a stubbed new tab; no request reaches Linktree.
           const destination="https://linktr.ee/yosefelishevits";
@@ -120,6 +145,12 @@ async function openPage(context,base,file) {
           assert(await page.locator("#result").isVisible());
           assert.equal(await page.evaluate(()=>document.activeElement.id),"rt");
           await width(page,file+" result");
+          assert(await page.locator("#result .completion-mark").isVisible());
+          const prompt=page.locator("#result .reflection-prompt");
+          const original=await prompt.textContent();
+          await page.locator("#result .reflection-next").click();
+          assert.notEqual(await prompt.textContent(),original);
+          assert(await page.locator(".result-other").isVisible());
           await scan(page,file+" "+scheme+" result");
           await page.locator("#shareBox summary").click();
           assert.equal(await page.locator("#url").inputValue(),"https://neti-ho.github.io/yo-quizzes/"+file);

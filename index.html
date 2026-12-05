@@ -298,6 +298,17 @@ footer .info-panel a{color:var(--blue)}
 @media(prefers-color-scheme:dark){:root{--bg:#001F33}.action{color:#001F33}.quiz:hover .action{background:#A7E3EF}.hero::after{opacity:.23}header .ambience{color:#456070}}
 @media(max-width:600px){.hero{border-radius:15px 6px 15px 6px}.quiz,.quiz:nth-child(2){border-radius:12px}.hero::after{opacity:.18}}
 
+
+/* The logo retains its light surround in dark mode; controls must contrast there too. */
+@media(prefers-color-scheme:dark){
+ header .ambience{color:#456070}
+ header .ambience button[aria-pressed="true"]{background:#DDEDE9;color:#001F33}
+ header .ambience-level input{accent-color:#006298}
+}
+:root[data-theme="dark"] header .ambience{color:#456070}
+:root[data-theme="dark"] header .ambience button[aria-pressed="true"]{background:#DDEDE9;color:#001F33}
+@media(forced-colors:active){header .ambience button{forced-color-adjust:auto}}
+
 </style>
 </head>
 <body>

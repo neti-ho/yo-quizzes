@@ -116,18 +116,24 @@ button.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .clinic-header{background:#F7F7EA;border-radius:0 0 12px 12px}}
 :root[data-theme="dark"] .clinic-header{background:#F7F7EA;border-radius:0 0 12px 12px}
 
-/* Compact, opt-in sharing at the bottom of the page. */
-#shareBox{margin:10px 0 0;box-shadow:none}
-#shareBox > summary{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 13px;border:1px solid var(--bd);border-radius:9px;color:var(--ac);font-size:.85rem;font-weight:600;cursor:pointer;list-style:none;background:transparent}
+/* Compact footer sharing; native disclosure, no extra JavaScript. */
+.footer-row{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:6px;align-items:start}
+.footer-nav{display:flex;align-items:center;gap:0;min-height:32px;white-space:nowrap}
+.footer-nav>a{display:inline-flex;align-items:center;min-height:32px}
+#shareBox{display:inline-block;margin:0;box-shadow:none}
+#shareBox.hide{display:none}
+#shareBox > summary{display:inline-flex;align-items:center;min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac);font:inherit;font-weight:600;cursor:pointer;list-style:none}
 #shareBox > summary::-webkit-details-marker{display:none}
-#shareBox > summary::after{content:"";width:7px;height:7px;border-inline-end:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-inline-start:3px;margin-top:-3px}
-#shareBox[open] > summary::after{transform:rotate(225deg);margin-top:3px}
-#shareBox > summary:hover{background:var(--ac2)}
-#shareBox .share-panel{margin-top:9px;padding:16px;border:1px solid var(--bd);border-radius:13px;background:var(--card)}
+#shareBox > summary::before{content:"|";color:var(--mu);font-weight:400;margin-inline-end:7px}
+#shareBox > summary:hover .share-label{text-decoration:underline}
+#shareBox .share-panel{position:absolute;inset-inline:20px;bottom:100%;margin-bottom:8px;padding:16px;border:1px solid var(--bd);border-radius:13px;background:var(--card);box-shadow:0 8px 28px rgba(0,31,51,.12);z-index:2;white-space:normal;font-size:.9rem}
+.clinic-footer{position:relative}
+.footer-row .copyright{align-self:center;margin:0;text-align:left}
 #shareBox .share{align-items:center}
 #shareBox #url{font-size:16px;max-width:100%}
 #shareBox .share-link{flex:1 1 200px;min-width:0}
-@media(max-width:480px){#shareBox .share-panel{padding:13px}#shareBox .share{justify-content:center}#shareBox .share-link{flex-basis:100%}}
+@media(max-width:480px){#shareBox .share-panel{inset-inline:16px;padding:13px}#shareBox .share{justify-content:center}#shareBox .share-link{flex-basis:100%}}
+@media(max-width:360px){.footer-row{grid-template-columns:1fr;row-gap:3px}.footer-row .copyright{justify-self:end}}
 </style>
 </head>
 <body>
@@ -184,9 +190,9 @@ button.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)
 </main>
 <footer class="clinic-footer">
   <div class="brand-rule" aria-hidden="true"></div>
-  <div class="footer-row"><a href="index.html">חזרה לדף הבית</a><span class="copyright">© כל הזכויות שמורות ליוסף אלישביץ</span></div>
-  <details id="shareBox">
-  <summary>שיתוף</summary>
+  <div class="footer-row">
+    <nav class="footer-nav" aria-label="ניווט ושיתוף"><a href="index.html">חזרה לדף הבית</a><details id="shareBox">
+  <summary><span class="share-label">שיתוף</span></summary>
   <div class="share-panel">
     <div class="share">
     <div class="qr" id="qr"></div>
@@ -197,7 +203,9 @@ button.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)
     </div>
   </div>
   </div>
-</details>
+</details></nav>
+    <span class="copyright">© כל הזכויות שמורות ליוסף אלישביץ</span>
+  </div>
 </footer>
 
 <script>

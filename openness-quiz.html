@@ -462,6 +462,19 @@ button.btn{border-radius:var(--control-radius);font-weight:600}
  #opts .opt.sel,#opts .opt:has(input:checked){border-color:Highlight}
 }
 
+
+/* UX: external links remain recognizable and do not replace the questionnaire. */
+.external-new-tab{font-size:.875em;font-weight:400;white-space:nowrap}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.result-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px 12px;margin-block:12px 0}
+.result-actions .result-home{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--ac);border-radius:var(--control-radius);color:var(--ac);font-weight:500;text-decoration:none;font-size:1rem}
+.result-actions .result-home:hover{text-decoration:underline}
+.result-actions .result-home:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.result-actions #again{font-weight:500}
+@media(max-width:600px){.result-actions{margin-block:8px 0}.result-actions>*{flex:1 1 auto;text-align:center}}
+@media(forced-colors:active){.result-actions .result-home{border-color:LinkText;color:LinkText}.result-actions .result-home:focus-visible{outline-color:Highlight}}
+
 </style>
 </head>
 <body>
@@ -515,7 +528,7 @@ button.btn{border-radius:var(--control-radius);font-weight:600}
     <p id="rtip"></p>
     <p class="mu">ציון אישי משקף נטייה בלבד: ברוב האנשים הפתיחות משתנה לפי תחום בחיים ולפי תקופה.</p>
   </div>
-  <button class="btn sec" id="again">למלא שוב</button>
+  <div class="result-actions"><a class="result-home" href="index.html">חזרה לדף הבית</a><button type="button" class="btn sec" id="again">למלא שוב</button></div>
 </section>
 
 
@@ -540,7 +553,7 @@ button.btn{border-radius:var(--control-radius);font-weight:600}
     </div>
   </div>
   </div>
-</details><details class="footer-info" id="privacy-notice"><summary>פרטיות וגילוי נאות</summary><div class="info-panel"><div class="info-panel-head"><h2>פרטיות ושימוש בשאלונים</h2><button type="button" class="panel-close" data-panel-close hidden aria-label="סגירת פרטיות וגילוי נאות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p>האתר מופעל על ידי יוסף אלישביץ. המילוי מרצון ואינו דורש הרשמה או פרטים מזהים. התשובות והתוצאות מחושבות בזיכרון הדפדפן, אינן נשלחות למפעיל האתר ואינן נשמרות במאגר תשובות של האתר.</p><p>האתר מתארח ב-GitHub Pages וטוען גופנים באמצעות Adobe Fonts. ספקים אלה עשויים לעבד נתוני גישה טכניים בהתאם למדיניות הפרטיות שלהם: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.adobe.com/privacy/policies/adobe-fonts.html">Adobe</a>.</p><p>השיתוף מעביר קישור לשאלון ולא את התשובות או התוצאות. השאלונים נועדו להעשרה ולהתבוננות עצמית בלבד; הם אינם כלי אבחון מתוקף ואינם תחליף לייעוץ, לאבחון או לטיפול מקצועי.</p></div></details><details class="footer-info" id="accessibility-notice"><summary>נגישות</summary><div class="info-panel"><div class="info-panel-head"><h2>נגישות</h2><button type="button" class="panel-close" data-panel-close hidden aria-label="סגירת חלון הנגישות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p>האתר תוכנן בהתאם לעקרונות תקן ישראלי 5568 ברמת AA, וכולל התאמות לניווט במקלדת, לקוראי מסך ולהגדלת התצוגה.</p><p><a href="https://linktr.ee/yosefelishevits" rel="noreferrer" referrerpolicy="no-referrer">לפניות ולבקשות בנושא נגישות</a>.</p></div></details></nav>
+</details><details class="footer-info" id="privacy-notice"><summary>פרטיות וגילוי נאות</summary><div class="info-panel"><div class="info-panel-head"><h2>פרטיות ושימוש בשאלונים</h2><button type="button" class="panel-close" data-panel-close hidden aria-label="סגירת פרטיות וגילוי נאות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p>האתר מופעל על ידי יוסף אלישביץ. המילוי מרצון ואינו דורש הרשמה או פרטים מזהים. התשובות והתוצאות מחושבות בזיכרון הדפדפן, אינן נשלחות למפעיל האתר ואינן נשמרות במאגר תשובות של האתר.</p><p>האתר מתארח ב-GitHub Pages וטוען גופנים באמצעות Adobe Fonts. ספקים אלה עשויים לעבד נתוני גישה טכניים בהתאם למדיניות הפרטיות שלהם: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">GitHub <span class="external-new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>, <a href="https://www.adobe.com/privacy/policies/adobe-fonts.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Adobe <span class="external-new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>.</p><p>השיתוף מעביר קישור לשאלון ולא את התשובות או התוצאות. השאלונים נועדו להעשרה ולהתבוננות עצמית בלבד; הם אינם כלי אבחון מתוקף ואינם תחליף לייעוץ, לאבחון או לטיפול מקצועי.</p></div></details><details class="footer-info" id="accessibility-notice"><summary>נגישות</summary><div class="info-panel"><div class="info-panel-head"><h2>נגישות</h2><button type="button" class="panel-close" data-panel-close hidden aria-label="סגירת חלון הנגישות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p>האתר תוכנן בהתאם לעקרונות תקן ישראלי 5568 ברמת AA, וכולל התאמות לניווט במקלדת, לקוראי מסך ולהגדלת התצוגה.</p><p><a href="https://linktr.ee/yosefelishevits" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">לפניות ולבקשות בנושא נגישות <span class="external-new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>.</p></div></details></nav>
     <span class="copyright">© כל הזכויות שמורות ליוסף אלישביץ</span>
   </div>
 </footer>

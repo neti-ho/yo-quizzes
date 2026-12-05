@@ -351,6 +351,30 @@ header .ambience button[aria-pressed="true"]{background:#38B6CC;color:#001F33;bo
 .quiz:nth-child(2):hover .action{background:#FF936D}
 @media(prefers-color-scheme:dark){.quiz .action{background:#38B6CC;color:#001F33}.quiz:nth-child(2) .action{background:#FF7F50;color:#001F33}.quiz:hover .action{background:#71CFE0}.quiz:nth-child(2):hover .action{background:#FF936D}}
 
+
+/* Refined light palette: the original saturated brand colors serve as accents, not large competing fills. */
+@media(prefers-color-scheme:light){
+ :root{--paper:#FFFCF6;--softline:#AFCBD1;--cool:#E2F5F7;--footer-ink:#456070}
+ .reflection-card{background:#FFF4EA;color:#001F33;border:1px solid #B8D8DF;border-inline-start:6px solid #FF7F50}
+ .reflection-card::before{opacity:.28}
+ .reflection-next{background:#FFFCF6;color:#006298;border-color:#006298}
+ footer .info-panel{border-color:#AFCBD1}
+}
+
+@media(prefers-color-scheme:light){
+ .hero{background:#FFFCF6;color:#001F33;border:1px solid #B8D8DF;border-inline-start:6px solid #38B6CC}
+ .hero::after{filter:none;opacity:.42}
+ .hero .eyebrow{color:#006298}
+ .quiz:nth-child(1),.quiz:nth-child(2){background:#FFFCF6;border-color:#AFCBD1}
+ .quiz:nth-child(1){border-inline-start:5px solid #FF7F50}
+ .quiz:nth-child(2){border-inline-start:5px solid #38B6CC}
+ .quiz .symbol,.quiz:nth-child(2) .symbol{background:transparent}
+ .quiz .action,.quiz:nth-child(2) .action{background:#006298;color:#fff}
+ .quiz:hover .action,.quiz:nth-child(2):hover .action{background:#004F7A;color:#fff}
+ .quiz:hover,.quiz:focus-visible{border-color:#006298}
+}
+@media(forced-colors:active){.hero,.quiz:nth-child(1),.quiz:nth-child(2){border-color:CanvasText}}
+
 </style>
 </head>
 <body>

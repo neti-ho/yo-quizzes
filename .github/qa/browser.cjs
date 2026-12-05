@@ -260,7 +260,10 @@ async function openPage(context,base,file) {
         await page.locator("#auto-advance").check();
         await page.locator("#start").click();
         await page.locator("#opts button").first().click();
-        if(reducedMotion==="no-preference")assert(await page.locator("#opts .brand-ripple").count()<=1);
+        if(reducedMotion==="no-preference"){
+          assert.equal(await page.locator("#opts .brand-ripple").count(),1);
+          assert.equal(await page.locator("#opts .brand-ripple").evaluate(el=>getComputedStyle(el,"::after").animationName),"answer-rings");
+        }
         await page.waitForFunction(()=>document.querySelector("#progress").getAttribute("aria-valuenow")==="1");
         assert.equal(await page.locator("#q").evaluate(el=>getComputedStyle(el).outlineStyle),"none");
         assert.deepEqual(problems,[],file+" ripple JS/CSP errors");

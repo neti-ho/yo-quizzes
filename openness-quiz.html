@@ -190,6 +190,12 @@ button.btn{font-size:1.125rem}
 
 /* Keep actionable recommendations in the interface reading font. */
 #rtip{font-family:var(--font-body);font-weight:400}
+
+/* Share dialog uses the same functional brand tint as the homepage hero. */
+#shareBox .share-panel{background:#C9F6FF;border-color:#38B6CC}
+#shareBox .share-panel #url{background:var(--bg);border-color:#38B6CC}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #shareBox .share-panel{background:#17485E;border-color:#38B6CC}}
+:root[data-theme="dark"] #shareBox .share-panel{background:#17485E;border-color:#38B6CC}
 </style>
 </head>
 <body>

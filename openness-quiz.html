@@ -7,6 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-ZlmBBsJKAycoLOgowsA8FfG0CbzZLIAfupCirLwFRu4='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/webp" sizes="64x64" href="assets/brand-mark.webp">
 <title>שאלון פתיחות לשינויים – מודל חמשת הגדולים</title>
 <!--
 QR Code Generator for JavaScript (qrcode-generator)
@@ -74,7 +75,7 @@ input{flex:1;min-width:0;width:100%;font-family:inherit;border:1px solid var(--b
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#001F33;--card:#0C3044;--tx:#F7F7EA;--mu:#C4D9DF;--ac:#C9F6FF;--ac2:#17485E;--bd:#426477;--brand-line:#38B6CC;--heading:#C9F6FF;--ring:#12384A;--shadow:none;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#001F33;--card:#0C3044;--tx:#F7F7EA;--mu:#C4D9DF;--ac:#C9F6FF;--ac2:#17485E;--bd:#426477;--brand-line:#38B6CC;--heading:#C9F6FF;--ring:#12384A;--shadow:none;color-scheme:dark}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative;isolation:isolate}
-body::before{content:"";position:fixed;z-index:-1;pointer-events:none;inset:auto auto -144px -144px;width:330px;height:330px;border:2px solid var(--ring);border-radius:50%;box-shadow:0 0 0 9px var(--bg),0 0 0 11px var(--ring),0 0 0 23px var(--bg),0 0 0 25px var(--ring)}
+body::before{content:"";position:fixed;z-index:-1;pointer-events:none;inset:auto auto -128px -128px;width:330px;height:330px;background:url("assets/brand-rings.webp") center/contain no-repeat;opacity:.24}
 main{width:100%;max-width:720px;flex:1;margin:0 auto;padding:24px 20px 30px}
 .clinic-header{width:100%;max-width:720px;margin:0 auto;padding:24px 20px 0}
 .clinic-brand{display:inline-flex;align-items:center;background:transparent;padding:0}
@@ -110,7 +111,7 @@ button.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)
 .clinic-footer a{color:var(--ac);text-decoration:none;font-weight:600}
 .clinic-footer a:hover{text-decoration:underline}
 .copyright{margin-inline-start:auto;text-align:left}
-@media(max-width:480px){.clinic-header{padding:18px 16px 0}.clinic-logo{width:175px}.brand-rule{margin-top:12px}main{padding:18px 14px 20px}.card{padding:20px 16px}.clinic-footer{padding:0 16px 18px}body::before{width:240px;height:240px;inset:auto auto -125px -125px}.share{gap:12px}}
+@media(max-width:480px){.clinic-header{padding:18px 16px 0}.clinic-logo{width:175px}.brand-rule{margin-top:12px}main{padding:18px 14px 20px}.card{padding:20px 16px}.clinic-footer{padding:0 16px 18px}body::before{width:240px;height:240px;inset:auto auto -115px -115px;opacity:.17}.share{gap:12px}}
 @media(prefers-reduced-motion:reduce){.btn,.opt,.bar i{transition:none}}
 
 /* Keep the original blue logo legible in dark mode without a white logo box. */
@@ -196,6 +197,10 @@ button.btn{font-size:1.125rem}
 #shareBox .share-panel #url{background:var(--bg);border-color:#38B6CC}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #shareBox .share-panel{background:#17485E;border-color:#38B6CC}}
 :root[data-theme="dark"] #shareBox .share-panel{background:#17485E;border-color:#38B6CC}
+
+/* Retain the same brand artwork at a low opacity in dark mode. */
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{opacity:.13}}
+:root[data-theme="dark"] body::before{opacity:.13}
 </style>
 </head>
 <body>

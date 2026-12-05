@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<link rel="icon" type="image/webp" sizes="64x64" href="assets/brand-mark.webp">
 <title>שאלונים להתבוננות עצמית | יוסף אלישביץ</title>
 <link rel="stylesheet" href="https://use.typekit.net/ebb4fin.css" referrerpolicy="no-referrer">
 <style>
@@ -16,7 +17,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:col
 header{display:flex;align-items:center;padding:30px 0 20px;border-bottom:3px solid var(--cyan)}
 .logo{display:block;width:220px;max-width:75vw;height:auto;background:transparent}
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:42px 34px 46px;margin:24px 0;background:#C9F6FF;border-radius:22px}
-.hero::after{content:"";position:absolute;z-index:-1;left:-78px;bottom:-130px;width:340px;height:340px;border:3px solid #38B6CC;border-radius:50%;box-shadow:0 0 0 13px #C9F6FF,0 0 0 15px #38B6CC,0 0 0 27px #C9F6FF,0 0 0 29px #38B6CC;opacity:.55;pointer-events:none}
+.hero::after{content:"";position:absolute;z-index:-1;left:-62px;bottom:-112px;width:340px;height:340px;background:url("assets/brand-rings.webp") center/contain no-repeat;opacity:.36;pointer-events:none}
 .eyebrow{color:var(--blue);font-weight:700;font-size:.86rem}
 h1{font-size:clamp(1.9rem,5vw,3.05rem);line-height:1.24;margin:8px 0 12px;font-weight:750;color:var(--ink)}
 .hero p{font-size:1.05rem;color:var(--ink);margin:0;max-width:540px;position:relative}
@@ -37,7 +38,7 @@ footer{width:100%;margin:auto auto 0;padding:20px max(24px,calc((100% - 960px)/2
 header{padding:10px 0 9px;border-bottom-width:2px}
 .logo{width:150px}
 .hero{padding:13px 15px 14px;margin:12px 0;border-radius:14px}
-.hero::after{left:-195px;bottom:-230px;opacity:.18}
+.hero::after{width:235px;height:235px;left:-110px;bottom:-95px;opacity:.18}
 .eyebrow{font-size:.75rem}
 h1{font-size:clamp(1.38rem,5.5vw,1.65rem);line-height:1.25;margin:4px 0 5px}
 .hero p{font-size:.88rem;line-height:1.45}
@@ -98,6 +99,12 @@ footer{font-size:.875rem}
  .note{font-size:.875rem}
  footer{font-size:.8125rem}
 }
+
+/* The original inner brand attribute marks the editorial eyebrow. */
+.eyebrow{display:inline-flex;align-items:center;gap:3px}
+.eyebrow::before{content:"";display:block;width:30px;height:30px;flex:none;background:url("assets/brand-inner.webp") center/contain no-repeat}
+@media(max-width:600px){.eyebrow::before{width:24px;height:24px}}
+@media(max-width:600px) and (max-height:680px){.eyebrow{display:none}}
 </style>
 </head>
 <body>

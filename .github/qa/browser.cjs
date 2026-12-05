@@ -65,6 +65,11 @@ async function openPage(context,base,file) {
         await page.locator("#accessibility-notice summary").click();
         if(file!=="index.html"){
           assert(await page.locator("#start").isEnabled());
+          assert(await page.locator("#advance-help").isHidden());
+          await page.locator("#auto-advance").check();
+          assert(await page.locator("#advance-help").isVisible());
+          await page.locator("#auto-advance").uncheck();
+          assert(await page.locator("#advance-help").isHidden());
           await page.locator("#start").click();
           assert.equal(await page.evaluate(()=>document.activeElement.id),"q");
           assert(await page.locator("#next").isDisabled());

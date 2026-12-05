@@ -25,3 +25,36 @@ jobs:
       - name: Browser regression and WCAG checks
         run: |
           NODE_PATH="$RUNNER_TEMP/quiz-qa/node_modules" node .github/qa/browser.cjs
+
+  cross-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - name: Check out
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quiz-qa" --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1 axe-core@4.11.0
+          node "$RUNNER_TEMP/quiz-qa/node_modules/playwright/cli.js" install --with-deps ${{ matrix.engine }}
+      - name: Cross-engine reflow, keyboard and disclosure checks
+        env:
+          QUIZ_ENGINE: ${{ matrix.engine }}
+        run: NODE_PATH="$RUNNER_TEMP/quiz-qa/node_modules" node .github/qa/cross-browser.cjs
+  published-headers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Inspect public response headers (no sensitive data)
+        run: |
+          for page in index.html openness-quiz.html minuchin-quiz.html; do
+            echo "=== $page ==="
+            curl --fail --silent --show-error --location --max-time 20 --proto '=https' --proto-redir '=https' -D - -o /dev/null "https://neti-ho.github.io/yo-quizzes/$page" | grep -Ei '^(HTTP/|strict-transport-security:|content-security-policy:|x-frame-options:|x-content-type-options:|referrer-policy:|permissions-policy:|cache-control:|content-type:)'
+          done
+          echo "=== HTTP redirect ==="
+          curl --silent --show-error --max-time 20 -D - -o /dev/null http://neti-ho.github.io/yo-quizzes/ | grep -Ei '^(HTTP/|location:)'

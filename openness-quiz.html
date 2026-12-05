@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-yJhEKRx7kZOK7hwX55uxYJStu9yt026jHYEph6Nh+KA=' 'sha256-7eRgV3r203CRFpcOWB3Ti8Jf9I8p55wUeXMMBuXeLxw='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-yo698LeztadFWyoy17tP2Qgu06ZuqFjTSrXvoTmmSwA=' 'sha256-7eRgV3r203CRFpcOWB3Ti8Jf9I8p55wUeXMMBuXeLxw='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/webp" sizes="64x64" href="assets/brand-mark.webp">
@@ -276,6 +276,22 @@ button.btn{font-size:1.125rem}
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .card{box-shadow:none}}
 :root[data-theme="dark"] .card{box-shadow:none}
+
+/* Optional question advance mode; manual is the accessible default. */
+.advance-choice{min-width:0;border:0;margin:18px 0 14px;padding:0}
+.advance-choice legend{font-weight:700;color:var(--ac);font-size:1.0625rem;padding:0;margin:0 0 3px}
+.advance-check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;color:var(--tx);font-weight:500}
+.advance-check input[type=checkbox]{appearance:auto;flex:none;width:1.15em;height:1.15em;margin:0;accent-color:var(--ac)}
+.advance-check:focus-within{outline:2px solid var(--ac);outline-offset:3px;border-radius:5px}
+#advance-help{margin:2px 0 0;font-size:1rem;line-height:1.45;overflow-wrap:anywhere}
+#advance-hint{font-size:1rem;line-height:1.45;margin:0 0 12px}
+#advance-hint[hidden],#next[hidden]{display:none!important}
+#next{margin-top:16px}
+#opts button.opt{font-family:var(--font-body);font-weight:400;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+#opts button.opt.sel{font-weight:500}
+#opts button.opt .answer-mark{flex:none;font-size:.8rem;color:var(--ac);font-weight:500}
+@media(max-width:480px){.advance-choice{margin-top:14px}#advance-help,#advance-hint{font-size:.95rem}#next{width:100%}}
+@media(forced-colors:active){.advance-check:focus-within{outline:2px solid Highlight}}
 </style>
 </head>
 <body>
@@ -290,6 +306,11 @@ button.btn{font-size:1.125rem}
   <p>שאלון קצר של 10 שאלות, כ־2 דקות, שבוחן את ממד ה״פתיחות לחוויה״ (Openness) במודל חמשת הגדולים: סקרנות, דמיון, רגישות אסתטית, נכונות לשינוי וגמישות מחשבתית.</p>
   <p>בחרו בכל שאלה את התשובה הקרובה ביותר לאופן שבו אתם פועלים בפועל, ולא לאופן שהייתם רוצים להיות.</p>
   <p class="mu">השאלון נועד להעשרה ולהתבוננות עצמית בלבד, ואינו כלי אבחון. אין בו תשובות נכונות או שגויות.</p>
+  <fieldset class="advance-choice">
+    <legend>אופן המילוי</legend>
+    <label class="advance-check"><input type="checkbox" id="auto-advance" aria-describedby="advance-help"><span>מעבר אוטומטי לשאלה הבאה</span></label>
+    <p class="mu" id="advance-help">ללא סימון, בוחרים תשובה ולוחצים על "לשאלה הבאה". בסימון, לחיצה על תשובה מעבירה מיד לשאלה הבאה, ובשאלה האחרונה מציגה את התוצאה.</p>
+  </fieldset>
   <button class="btn" id="start">מתחילים</button>
   
 </section>
@@ -298,6 +319,7 @@ button.btn{font-size:1.125rem}
   <div class="row mu quiz-progress-head"><span id="count"></span><button type="button" id="back" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>חזרה</span></button></div>
   <div class="bar" id="progress" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="prog" aria-hidden="true"></i></div>
   <h2 id="q" tabindex="-1" aria-describedby="count" style="margin-top:16px"></h2>
+  <p class="mu" id="advance-hint" hidden></p>
   <div id="opts" role="radiogroup" aria-labelledby="q"></div>
   <button type="button" class="btn" id="next" disabled>לשאלה הבאה</button>
 </section>
@@ -370,11 +392,12 @@ var Q=[
 [4,"אתם מגלים שדעה או אמונה שלכם אינה מדויקת:",[["מעדכנים אותה בקלות, וזה לא מטריד אותי",4],["מעדכנים אחרי שבודקים לעומק",3],["מתקשים, אך אולי בסוף משנים",2],["נשארים בעמדתי",1]]],
 [4,"היחס שלכם למסורות, נהלים וגישות חדשות:",[["מעדיפים לבדוק מחדש מה נכון, גם אם זה סותר מסורת",4],["מכבדים מסורת אך פתוחים לעדכון",3],["מעדיפים לשמור על מה שנהוג",2],["מסורת וכללים קבועים הם בסיס יציב בעיניי",1]]]
 ];
-var i=0,ans=[],orders=[];
+var i=0,ans=[],orders=[],autoAdvance=false;
 function $(id){return document.getElementById(id)}
 function show(id){["intro","quiz","result"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});$("shareBox").classList.toggle("hide",id==="quiz")}
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
 function focusAt(el){window.scrollTo(0,0);el.focus()}
+function advanceQuestion(){if(ans[i]===undefined||i>=Q.length)return;i++;i<Q.length?render():finish()}
 function render(){
  var q=Q[i],options=orders[i]||(orders[i]=shuffle(q[2]));
  $("count").textContent="שאלה "+(i+1)+" מתוך "+Q.length;
@@ -382,7 +405,21 @@ function render(){
  $("progress").setAttribute("aria-valuenow",String(i));
  $("progress").setAttribute("aria-valuetext",i+" מתוך "+Q.length+" שאלות הושלמו");
  $("q").textContent=q[1];$("opts").textContent="";
+ $("opts").setAttribute("role",autoAdvance?"group":"radiogroup");
+ $("advance-hint").hidden=!autoAdvance;
+ $("advance-hint").textContent=i===Q.length-1?"לחיצה על תשובה תציג את התוצאה.":"לחיצה על תשובה תעביר לשאלה הבאה.";
+ if(autoAdvance){$("opts").setAttribute("aria-describedby","advance-hint")}else{$("opts").removeAttribute("aria-describedby")}
+ $("next").hidden=autoAdvance;
  options.forEach(function(o,k){
+  if(autoAdvance){
+   var button=document.createElement("button"),labelText=document.createElement("span"),questionIndex=i;
+   button.type="button";button.className="opt"+(ans[i]===o[1]?" sel":"");
+   labelText.textContent=o[0];button.appendChild(labelText);
+   if(ans[i]===o[1]){var mark=document.createElement("span");mark.className="answer-mark";mark.textContent="נבחרה";button.appendChild(mark)}
+   button.addEventListener("click",function(event){if(i!==questionIndex||event.detail>1)return;ans[i]=o[1];advanceQuestion()});
+   $("opts").appendChild(button);
+   return;
+  }
   var label=document.createElement("label"),radio=document.createElement("input"),span=document.createElement("span");
   label.className="opt";radio.type="radio";radio.name="answer";radio.id="answer-"+i+"-"+k;radio.checked=ans[i]===o[1];
   if(radio.checked)label.classList.add("sel");
@@ -394,7 +431,7 @@ function render(){
  $("next").disabled=ans[i]===undefined;
  focusAt($("q"));
 }
-$("next").onclick=function(){if(ans[i]===undefined)return;i++;i<Q.length?render():finish()};
+$("next").onclick=advanceQuestion;
 function finish(){
  var sum=0,f=[0,0,0,0,0];
  ans.forEach(function(a,k){sum+=a;f[Q[k][0]]+=a});
@@ -403,7 +440,7 @@ function finish(){
  $("bars").innerHTML=F.map(function(n,k){var x=Math.round((f[k]-2)/6*100);return '<div class="res"><div class="lab"><span>'+n+'</span><span>'+x+'%</span></div><div class="bar"><i style="width:'+x+'%"></i></div></div>'}).join("");
  $("prog").style.width="100%";$("progress").setAttribute("aria-valuenow",String(Q.length));$("progress").setAttribute("aria-valuetext","כל השאלות הושלמו");show("result");focusAt($("rt"));
 }
-$("start").onclick=function(){i=0;ans=[];orders=[];show("quiz");render()};
+$("start").onclick=function(){i=0;ans=[];orders=[];autoAdvance=$("auto-advance").checked;show("quiz");render()};
 $("back").onclick=function(){if(i>0){i--;render()}else{i=0;ans=[];orders=[];show("intro");focusAt(document.querySelector("#intro h1"))}};
 $("again").onclick=function(){i=0;ans=[];orders=[];show("intro");focusAt(document.querySelector("#intro h1"))};
 var url=location.href.split("#")[0];

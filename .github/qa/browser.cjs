@@ -1,0 +1,118 @@
+/* Browser regression tests; no real quiz answers or user data are used. */
+const assert = require("node:assert/strict");
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+const {chromium} = require("playwright");
+const axe = require("axe-core");
+const root = process.cwd();
+const pages = ["index.html","openness-quiz.html","minuchin-quiz.html"];
+const server = http.createServer((req,res)=>{
+  const pathname = new URL(req.url,"http://localhost").pathname;
+  const rel = pathname === "/" ? "index.html" : pathname.slice(1);
+  if (!pages.includes(rel) && !/^assets\/[a-z0-9_.-]+$/i.test(rel)) {res.writeHead(404);res.end();return;}
+  const file = path.join(root,rel);
+  if (!fs.existsSync(file)){res.writeHead(404);res.end();return;}
+  res.setHeader("Content-Type",rel.endsWith(".html")?"text/html; charset=utf-8":rel.endsWith(".webp")?"image/webp":rel.endsWith(".png")?"image/png":"application/octet-stream");
+  res.end(fs.readFileSync(file));
+});
+async function scan(page,label) {
+  await page.evaluate(axe.source);
+  const result = await page.evaluate(async()=>await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}}));
+  if(result.violations.length) throw Error(label+": "+JSON.stringify(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))));
+  console.log(label+": axe checks passed");
+}
+async function width(page,label) {
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1),label+": horizontal overflow");
+}
+async function openPage(context,base,file) {
+  const page=await context.newPage();
+  const problems=[], unexpected=[];
+  page.on("pageerror",e=>problems.push(String(e)));
+  page.on("console",m=>{const message=m.text();if(m.type()!=="error" || !/content security policy|refused to execute/i.test(message))return;
+    // axe inspects external stylesheets with fetch; the production CSP correctly blocks this.
+    if(message.includes("https://use.typekit.net/ebb4fin.css") && message.includes("connect-src 'none'"))return;
+    problems.push(message);
+  });
+  await page.route("**/*",route=>{
+    const u=new URL(route.request().url());
+    if(u.origin===base || u.protocol==="data:") return route.continue();
+    if(["use.typekit.net","p.typekit.net"].includes(u.hostname)) return route.abort(); // deliberate font failure
+    unexpected.push(u.hostname);return route.abort();
+  });
+  await page.goto(base+"/"+file+"?test_parameter=not_for_sharing#test");
+  return {page,problems,unexpected};
+}
+(async()=>{
+  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+  const base="http://127.0.0.1:"+server.address().port;
+  const browser=await chromium.launch({headless:true});
+  try{
+    for(const scheme of ["light","dark"]){
+      const context=await browser.newContext({viewport:{width:320,height:720},colorScheme:scheme,reducedMotion:"reduce"});
+      for(const file of pages){
+        const {page,problems,unexpected}=await openPage(context,base,file);
+        await page.keyboard.press("Tab");
+        assert.equal(await page.evaluate(()=>document.activeElement.className),"skip-link");
+        await page.keyboard.press("Enter");
+        assert.equal(await page.evaluate(()=>document.activeElement.id),"main-content");
+        await width(page,file+" "+scheme);
+        await scan(page,file+" "+scheme+" intro");
+        await page.locator("#accessibility-notice summary").click();
+        assert(await page.locator("#accessibility-notice .info-panel").isVisible());
+        await width(page,file+" disclosure");
+        await scan(page,file+" "+scheme+" disclosure");
+        await page.locator("#accessibility-notice summary").click();
+        if(file!=="index.html"){
+          assert(await page.locator("#start").isEnabled());
+          await page.locator("#start").click();
+          assert.equal(await page.evaluate(()=>document.activeElement.id),"q");
+          assert(await page.locator("#next").isDisabled());
+          await page.locator("#opts input").first().focus();
+          await page.keyboard.press("Space");
+          assert(await page.locator("#opts input").first().isChecked());
+          await scan(page,file+" "+scheme+" question");
+          await page.locator("#next").click();
+          await page.locator("#back").click();
+          assert(await page.locator("#opts input").first().isChecked());
+          for(let i=0;i<10;i++){
+            await page.locator("#opts input").first().check();
+            await width(page,file+" question "+(i+1));
+            await page.waitForFunction(()=>Date.now()>=window.advanceLock);
+            await page.locator("#next").click();
+          }
+          assert(await page.locator("#result").isVisible());
+          assert.equal(await page.evaluate(()=>document.activeElement.id),"rt");
+          await width(page,file+" result");
+          await scan(page,file+" "+scheme+" result");
+          await page.locator("#shareBox summary").click();
+          assert.equal(await page.locator("#url").inputValue(),"https://neti-ho.github.io/yo-quizzes/"+file);
+          assert(await page.locator("#qr img").evaluate(el=>el.complete&&el.naturalWidth>0));
+          await scan(page,file+" "+scheme+" share");
+          await page.locator("#share-close").focus();
+          await page.keyboard.press("Escape");
+          assert.equal(await page.locator("#shareBox").evaluate(el=>el.open),false);
+          await page.locator("#again").click();
+          await page.locator("#auto-advance").check();
+          await page.locator("#start").click();
+          for(let i=0;i<10;i++){assert(await page.locator("#next").isHidden());await page.waitForFunction(()=>Date.now()>=window.advanceLock);await page.locator("#opts button").first().click();}
+          assert(await page.locator("#result").isVisible());
+        }
+        assert.deepEqual(problems,[],file+" JS/CSP errors");
+        assert.deepEqual(unexpected,[],file+" unexpected external request");
+        await page.close();
+      }
+      await context.close();
+    }
+    const fallback=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:720}});
+    for(const file of pages.slice(1)){
+      const page=await fallback.newPage();
+      await page.goto(base+"/"+file);
+      assert(await page.locator("#quiz-unavailable").isVisible());
+      assert(await page.locator("#start").isDisabled());
+      await page.close();
+    }
+    await fallback.close();
+    console.log("Browser regression checks passed.");
+  }finally{await browser.close();server.close();}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

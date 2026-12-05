@@ -179,6 +179,14 @@ button.btn{font-size:1.125rem}
  .footer-row{grid-template-columns:1fr;row-gap:2px}
  .footer-row .copyright{justify-self:end}
 }
+
+/* Compact secondary back action, distinct from the progress bar. */
+#quiz .quiz-progress-head{min-height:44px;margin:0 0 8px;gap:12px;align-items:center}
+#back.back-link{appearance:none;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--ac);font-family:var(--font-body);font-size:1rem;font-weight:500;line-height:1.2;white-space:nowrap;box-shadow:none;cursor:pointer}
+#back.back-link svg{flex:none;display:block}
+#back.back-link:hover:not(:disabled) span{text-decoration:underline;text-underline-offset:3px}
+#back.back-link:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+#back.back-link:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
@@ -203,7 +211,7 @@ button.btn{font-size:1.125rem}
 </section>
 
 <section id="quiz" class="card hide">
-  <div class="row mu"><span id="count"></span><button class="btn sec" id="back" style="padding:4px 14px;font-size:.9rem">חזרה</button></div>
+  <div class="row mu quiz-progress-head"><span id="count"></span><button type="button" id="back" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>חזרה</span></button></div>
   <div class="bar"><i id="prog"></i></div>
   <h2 id="q" style="margin-top:16px"></h2>
   <div id="opts"></div>

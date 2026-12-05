@@ -65,11 +65,14 @@ async function openPage(context,base,file) {
         await page.locator("#accessibility-notice summary").click();
         if(file!=="index.html"){
           assert(await page.locator("#start").isEnabled());
-          assert(await page.locator("#advance-help").isHidden());
+          assert(await page.locator("#advance-help").isVisible());
+          assert.equal(await page.locator("#advance-help").textContent(),"לאחר בחירת תשובה, לחצו על \"לשאלה הבאה\".");
           await page.locator("#auto-advance").check();
           assert(await page.locator("#advance-help").isVisible());
+          assert.equal(await page.locator("#advance-help").textContent(),"בחירת תשובה תעביר אתכם לשאלה הבאה. בסיום יוצגו התוצאות באופן אוטומטי.");
           await page.locator("#auto-advance").uncheck();
-          assert(await page.locator("#advance-help").isHidden());
+          assert(await page.locator("#advance-help").isVisible());
+          assert.equal(await page.locator("#advance-help").textContent(),"לאחר בחירת תשובה, לחצו על \"לשאלה הבאה\".");
           await page.locator("#start").click();
           assert.equal(await page.evaluate(()=>document.activeElement.id),"q");
           assert(await page.locator("#next").isDisabled());

@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-YF0RZzvBF0/cspTi6C8bjAXzNL3ggAZd4s/jDA1NJp4=' 'sha256-MNTUKpJste5r7JJcGogOw4chio8ZWByHPOnXHsiIDPQ='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-YF0RZzvBF0/cspTi6C8bjAXzNL3ggAZd4s/jDA1NJp4=' 'sha256-0hlww2pX7XXcXGgiqLnRlRBrGZotyH2OAPgf3izxQ7g='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/webp" sizes="64x64" href="assets/brand-mark.webp">
@@ -425,9 +425,8 @@ footer{flex-shrink:0;margin-top:auto}
  #shareBox .share-panel-title{font-size:1rem}
 }
 
-/* Show the optional advance explanation only when selected. */
+/* Display the instruction for the currently selected advance mode. */
 #advance-help{font-size:.875rem;line-height:1.4;margin:0 0 5px;padding-inline-start:calc(1.15em + 10px)}
-#advance-help[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -444,9 +443,9 @@ footer{flex-shrink:0;margin-top:auto}
   <p>בחרו בכל שאלה את התשובה הקרובה ביותר לאופן שבו אתם פועלים בפועל, ולא לאופן שהייתם רוצים להיות.</p>
   <p class="mu">השאלון נועד להעשרה ולהתבוננות עצמית בלבד, ואינו כלי אבחון. אין בו תשובות נכונות או שגויות.</p>
   <fieldset class="advance-choice">
-    <legend>אופן המילוי</legend>
-    <label class="advance-check"><input type="checkbox" id="auto-advance" aria-describedby="advance-help"><span>סמנו לצורך מעבר אוטומטי לשאלה הבאה</span></label>
-    <p class="mu" id="advance-help" hidden>לחיצה על תשובה מעבירה מיד לשאלה הבאה, בשאלה האחרונה תוצג התוצאה.</p>
+    <legend>אופן המעבר בין השאלות</legend>
+    <label class="advance-check"><input type="checkbox" id="auto-advance" aria-describedby="advance-help"><span>מעבר אוטומטי לאחר בחירת תשובה</span></label>
+    <p class="mu" id="advance-help" aria-live="polite" aria-atomic="true">לאחר בחירת תשובה, לחצו על "לשאלה הבאה".</p>
   </fieldset>
   <button type="button" class="btn" id="start" disabled>מתחילים</button>
   <p id="session-note" class="mu">התשובות לא נשמרות לאחר רענון או יציאה מהשאלון.</p>
@@ -683,7 +682,7 @@ $("quiz-unavailable").hidden=true;
 
 (function(){
  var checkbox=document.getElementById("auto-advance"),help=document.getElementById("advance-help");
- function sync(){help.hidden=!checkbox.checked;}
+ function sync(){var message=checkbox.checked?"בחירת תשובה תעביר אתכם לשאלה הבאה. בסיום יוצגו התוצאות באופן אוטומטי.":"לאחר בחירת תשובה, לחצו על \"לשאלה הבאה\".";if(help.textContent!==message)help.textContent=message;}
  checkbox.addEventListener("change",sync);
  window.addEventListener("pageshow",sync);
  sync();

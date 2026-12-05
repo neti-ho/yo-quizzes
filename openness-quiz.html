@@ -115,6 +115,19 @@ button.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)
 /* Keep the original blue logo legible in dark mode without a white logo box. */
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .clinic-header{background:#F7F7EA;border-radius:0 0 12px 12px}}
 :root[data-theme="dark"] .clinic-header{background:#F7F7EA;border-radius:0 0 12px 12px}
+
+/* Compact, opt-in sharing at the bottom of the page. */
+#shareBox{margin:10px 0 0;box-shadow:none}
+#shareBox > summary{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 13px;border:1px solid var(--bd);border-radius:9px;color:var(--ac);font-size:.85rem;font-weight:600;cursor:pointer;list-style:none;background:transparent}
+#shareBox > summary::-webkit-details-marker{display:none}
+#shareBox > summary::after{content:"";width:7px;height:7px;border-inline-end:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-inline-start:3px;margin-top:-3px}
+#shareBox[open] > summary::after{transform:rotate(225deg);margin-top:3px}
+#shareBox > summary:hover{background:var(--ac2)}
+#shareBox .share-panel{margin-top:9px;padding:16px;border:1px solid var(--bd);border-radius:13px;background:var(--card)}
+#shareBox .share{align-items:center}
+#shareBox #url{font-size:16px;max-width:100%}
+#shareBox .share-link{flex:1 1 200px;min-width:0}
+@media(max-width:480px){#shareBox .share-panel{padding:13px}#shareBox .share{justify-content:center}#shareBox .share-link{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -166,22 +179,25 @@ button.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)
   <button class="btn sec" id="again">למלא שוב</button>
 </section>
 
-<section class="card" id="shareBox">
-  <h2>שיתוף השאלון</h2>
-  <div class="share">
-    <div class="qr" id="qr"></div>
-    <div style="flex:1;min-width:200px">
-      <p class="mu">סרקו את הקוד או העתיקו את הקישור:</p>
-      <input id="url" readonly>
-      <button class="btn" id="copy">העתקת קישור</button>
-    </div>
-  </div>
-</section>
+
 
 </main>
 <footer class="clinic-footer">
   <div class="brand-rule" aria-hidden="true"></div>
   <div class="footer-row"><a href="index.html">חזרה לדף הבית</a><span class="copyright">© כל הזכויות שמורות ליוסף אלישביץ</span></div>
+  <details id="shareBox">
+  <summary>שיתוף</summary>
+  <div class="share-panel">
+    <div class="share">
+    <div class="qr" id="qr"></div>
+    <div class="share-link">
+      <p class="mu">סרקו את הקוד או העתיקו את הקישור:</p>
+      <input id="url" aria-label="קישור לשאלון" readonly>
+      <button class="btn" id="copy">העתקת קישור</button>
+    </div>
+  </div>
+  </div>
+</details>
 </footer>
 
 <script>

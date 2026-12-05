@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-AaaP4HOl5GNODsUwizOCxhsvT32SdZg1Zs70av/8ylg='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-gCofFaNKmyRqHk3/Jbaw92dIdpySSBhBj1kagw0ZQuk='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שאלון דינמיקה משפחתית – הגישה המבנית של מינושין</title>
@@ -183,6 +183,9 @@ button.btn{font-size:1.125rem}
 #back.back-link:hover:not(:disabled) span{text-decoration:underline;text-underline-offset:3px}
 #back.back-link:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 #back.back-link:disabled{opacity:.5;cursor:default}
+
+/* Keep actionable recommendations in the interface reading font. */
+#rtip{font-family:var(--font-body);font-weight:400}
 </style>
 </head>
 <body>
@@ -282,7 +285,6 @@ function render(){
  $("q").textContent=q[0];$("opts").innerHTML="";
  q[1].forEach(function(o,k){var b=document.createElement("button");b.className="opt"+(ans[i]===o[1]?" sel":"");b.textContent=o[0];
   b.onclick=function(){if(b.disabled)return;ans[i]=o[1];b.classList.add("sel");Array.from($("opts").children).forEach(function(el){el.disabled=true});$("back").disabled=true;setTimeout(function(){$("back").disabled=false;i++;i<Q.length?render():finish()},180)};$("opts").appendChild(b)});
- $("back").style.visibility=i?"visible":"hidden";
  window.scrollTo(0,0);
 }
 function finish(){
@@ -295,7 +297,7 @@ function finish(){
  $("prog").style.width="100%";show("result");window.scrollTo(0,0);
 }
 $("start").onclick=function(){i=0;ans=[];show("quiz");render()};
-$("back").onclick=function(){if(i>0){i--;render()}};
+$("back").onclick=function(){if(i>0){i--;render()}else{i=0;ans=[];show("intro");window.scrollTo(0,0)}};
 $("again").onclick=function(){i=0;ans=[];show("intro");window.scrollTo(0,0)};
 var url=location.href.split("#")[0];
 $("url").value=url;

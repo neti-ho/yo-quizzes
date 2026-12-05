@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zg5FXIUDs/Trz3499pP7xPX9O+NdvSmrCdhyqok63V0='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zg5FXIUDs/Trz3499pP7xPX9O+NdvSmrCdhyqok63V0=' 'sha256-rlgCzfOcT7e08wVDCjXDncIPzXQg+ibXJyUTjNO8MJg='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 <link rel="icon" type="image/webp" sizes="64x64" href="assets/brand-mark.webp">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <title>שאלונים להתבוננות עצמית | יוסף אלישביץ</title>
@@ -245,12 +245,76 @@ footer .footer-nav{gap:0 8px}
 .external-new-tab{font-size:.875em;font-weight:400;white-space:nowrap}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
+
+/* Warm brand experience: original artwork only, no external services. */
+:root{--paper:#FFFCF6;--warm:#F5E1D5;--cool:#DDEDE9;--softline:#D6D1C4;--footer-ink:#456070}
+@media(prefers-color-scheme:dark){:root{--paper:#0C3044;--warm:#463B3A;--cool:#17485E;--softline:#426477;--footer-ink:#C4D9DF}}
+footer .footer-nav{justify-content:flex-start;gap:0 12px;text-align:start}
+footer .footer-nav>a,footer .footer-info>summary,footer #shareBox>summary{font-weight:400;text-decoration:none;color:var(--footer-ink);transition:color .16s ease-out}
+footer .footer-nav>a:hover,footer .footer-info>summary:hover,footer #shareBox>summary:hover,footer .footer-nav>a:focus-visible,footer .footer-info>summary:focus-visible,footer #shareBox>summary:focus-visible{text-decoration:underline;text-underline-offset:4px}
+footer .footer-info>summary::after{margin-inline-start:4px}
+footer .info-panel{background:var(--paper);border-color:var(--softline);color:inherit;text-align:start;border-radius:12px}
+footer .info-panel a{text-decoration:underline;text-underline-offset:3px}
+footer .info-panel-head h2{color:inherit}
+footer .copyright{font-weight:400;color:var(--footer-ink)}
+#shareBox>summary::before{content:none}
+.ambience{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:0 6px;margin-inline-start:auto;color:var(--footer-ink);min-width:0}
+.ambience button{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:4px 7px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:.875rem;cursor:pointer;white-space:normal}
+.ambience button::before{content:"";width:23px;height:23px;flex:none;background:url("assets/brand-inner.webp") center/contain no-repeat}
+.ambience button[aria-pressed="true"]{background:var(--cool);border-color:currentColor}
+.ambience button:focus-visible,.reflection-next:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.ambience-level{display:flex;align-items:center;gap:5px;font-size:.8125rem;min-width:0}
+.ambience-level input{width:62px;min-width:0;flex:0 1 62px;margin:0;padding:0;accent-color:#006298;min-height:44px}
+.ambience-status:empty{display:none}
+.ambience-status{flex-basis:100%;font-size:.8125rem;margin:0}
+.reflection-card{position:relative;isolation:isolate;overflow:hidden;background:var(--warm);border:1px solid var(--softline);border-radius:12px;padding:13px 16px;color:var(--footer-ink)}
+.reflection-card::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:auto auto -46px -42px;width:145px;height:145px;background:url("assets/brand-rings.webp") center/contain no-repeat;opacity:.3}
+.reflection-card p{margin:4px 0 8px;font-size:1.0625rem;line-height:1.5}
+.reflection-next{min-height:44px;padding:6px 12px;background:var(--paper);color:inherit;border:1px solid currentColor;border-radius:8px;font:inherit;font-size:.9375rem;cursor:pointer}
+.reflection-next:hover{text-decoration:underline}
+@keyframes brand-arrive{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes brand-turn{from{opacity:.3;transform:rotate(-18deg) scale(.88)}to{opacity:1;transform:none}}
+@keyframes brand-center{from{opacity:.3;transform:rotate(16deg) scale(.82)}to{opacity:1;transform:none}}
+@media(max-width:600px){footer .footer-nav{gap:0 7px}.ambience{gap:0 3px}.ambience button{font-size:.8125rem;padding:2px 4px}.ambience button::before{width:19px;height:19px}.ambience-level input{width:48px;flex-basis:48px}}
+@media(forced-colors:active){footer .footer-nav>a,footer .footer-info>summary,footer #shareBox>summary{text-decoration:underline;color:LinkText}.ambience button,.reflection-next{border-color:ButtonText}.reflection-card,footer .info-panel{border-color:CanvasText}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--bg:#F9F6E9}
+header{justify-content:space-between;gap:6px;border-bottom-width:1px}
+.hero{background:var(--warm);border-radius:22px 7px 22px 7px}
+.hero::after{opacity:.28;left:-40px;bottom:-116px;animation:brand-turn .65s ease-out both}
+.hero h1{color:var(--ink)}
+.quiz{background:var(--paper);border-color:var(--softline);border-radius:7px 22px 7px 22px}
+.quiz:nth-child(2){background:var(--cool);border-radius:22px 7px 22px 7px}
+.quiz:hover,.quiz:focus-visible{border-color:var(--blue)}
+.quiz .symbol{background:transparent;border:0;border-radius:0}
+.quiz .symbol::before{content:"";width:100%;height:100%;background:url("assets/brand-inner.webp") center/contain no-repeat}
+.quiz:nth-child(2) .symbol::before{background-image:url("assets/brand-rings.webp")}
+.action{background:var(--blue);color:#fff;border-radius:8px;transition:background-color .16s ease-out}
+.quiz:hover .action{background:#004F7A}
+footer{background:var(--bg);color:var(--footer-ink);border-top:1px solid var(--softline)}
+footer .info-panel{color:var(--ink)}
+footer .info-panel a{color:var(--blue)}
+@media(prefers-color-scheme:dark){:root{--bg:#001F33}.action{color:#001F33}.quiz:hover .action{background:#A7E3EF}.hero::after{opacity:.23}header .ambience{color:#456070}}
+@media(max-width:600px){.hero{border-radius:15px 6px 15px 6px}.quiz,.quiz:nth-child(2){border-radius:12px}.hero::after{opacity:.18}}
+
+
+/* The logo retains its light surround in dark mode; controls must contrast there too. */
+@media(prefers-color-scheme:dark){
+ header .ambience{color:#456070}
+ header .ambience button[aria-pressed="true"]{background:#DDEDE9;color:#001F33}
+ header .ambience-level input{accent-color:#006298}
+}
+:root[data-theme="dark"] header .ambience{color:#456070}
+:root[data-theme="dark"] header .ambience button[aria-pressed="true"]{background:#DDEDE9;color:#001F33}
+@media(forced-colors:active){header .ambience button{forced-color-adjust:auto}}
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">דילוג לתוכן הראשי</a>
 <main class="shell">
-<header><img class="logo" src="data:image/png;base64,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" width="328" height="110" alt="יוסף אלישביץ – פסיכולוג לגברים גאים"></header>
+<header><img class="logo" src="data:image/png;base64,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" width="328" height="110" alt="יוסף אלישביץ – פסיכולוג לגברים גאים"><div class="ambience" hidden><button type="button" id="ambience-toggle" aria-pressed="false">מוזיקה: כבויה</button><label class="ambience-level" hidden for="ambience-volume"><span class="visually-hidden">עוצמת מוזיקת הרקע</span><input id="ambience-volume" type="range" min="0" max="100" value="25"></label><p class="ambience-status" role="status" aria-live="polite"></p></div></header>
 <section class="hero">
 <div class="eyebrow">להכיר את עצמנו קצת יותר</div>
 <h1 id="main-content" tabindex="-1">שאלונים להתבוננות עצמית</h1>
@@ -258,14 +322,14 @@ footer .footer-nav{gap:0 8px}
 </section>
 <section class="grid" aria-label="השאלונים">
 <a class="quiz" href="openness-quiz.html">
-<div class="symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="m20.5 11.5-3 6-6 3 3-6z"/><path d="M16 4v3m0 18v3M4 16h3m18 0h3"/></svg></div>
+<div class="symbol" aria-hidden="true"></div>
 <span class="theory">מודל חמשת הגדולים</span>
 <h2>פתיחות לשינויים</h2>
 <p>עד כמה אתם פתוחים לחוויות חדשות, לסקרנות, לדמיון ולשינוי?</p>
 <div class="action"><span>למילוי השאלון</span><span aria-hidden="true">←</span></div>
 </a>
 <a class="quiz" href="minuchin-quiz.html">
-<div class="symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="7" r="3"/><circle cx="7" cy="24" r="3"/><circle cx="25" cy="24" r="3"/><path d="M14.5 10 8.5 21m9-11 6 11M10 24h12"/></svg></div>
+<div class="symbol" aria-hidden="true"></div>
 <span class="theory">הגישה המבנית של מינושין</span>
 <h2>דינמיקה משפחתית</h2>
 <p>הכירו דפוסים של קרבה, גבולות ויחסים בתוך המשפחה.</p>
@@ -274,7 +338,7 @@ footer .footer-nav{gap:0 8px}
 </section>
 <p class="note">השאלונים נועדו להעשרה ולהתבוננות עצמית בלבד. התוצאות מחושבות בדפדפן ואינן נשלחות למפעיל האתר.</p>
 </main>
-<footer><nav class="footer-nav" aria-label="מידע על האתר"><details class="footer-info" id="privacy-notice"><summary>פרטיות וגילוי נאות</summary><div class="info-panel"><div class="info-panel-head"><h2>פרטיות ושימוש בשאלונים</h2><button type="button" class="panel-close" data-panel-close hidden aria-label="סגירת פרטיות וגילוי נאות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p>האתר מופעל על ידי יוסף אלישביץ. המילוי מרצון ואינו דורש הרשמה או פרטים מזהים. התשובות והתוצאות מחושבות בזיכרון הדפדפן, אינן נשלחות למפעיל האתר ואינן נשמרות במאגר תשובות של האתר.</p><p>האתר מתארח ב-GitHub Pages וטוען גופנים באמצעות Adobe Fonts. ספקים אלה עשויים לעבד נתוני גישה טכניים בהתאם למדיניות הפרטיות שלהם: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">GitHub <span class="external-new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>, <a href="https://www.adobe.com/privacy/policies/adobe-fonts.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Adobe <span class="external-new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>.</p><p>השיתוף מעביר קישור לשאלון ולא את התשובות או התוצאות. השאלונים נועדו להעשרה ולהתבוננות עצמית בלבד; הם אינם כלי אבחון מתוקף ואינם תחליף לייעוץ, לאבחון או לטיפול מקצועי.</p></div></details><details class="footer-info" id="accessibility-notice"><summary>נגישות</summary><div class="info-panel"><div class="info-panel-head"><h2>נגישות</h2><button type="button" class="panel-close" data-panel-close hidden aria-label="סגירת חלון הנגישות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p>האתר תוכנן בהתאם לעקרונות תקן ישראלי 5568 ברמת AA, וכולל התאמות לניווט במקלדת, לקוראי מסך ולהגדלת התצוגה.</p><p><a href="https://linktr.ee/yosefelishevits" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">לפניות ולבקשות בנושא נגישות <span class="external-new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>.</p></div></details></nav><span class="copyright">© כל הזכויות שמורות ליוסף אלישביץ</span></footer>
+<footer><nav class="footer-nav" aria-label="מידע על האתר"><details class="footer-info" id="privacy-notice"><summary>פרטיות וגילוי נאות</summary><div class="info-panel"><div class="info-panel-head"><h2>פרטיות ושימוש בשאלונים</h2><button type="button" class="panel-close" data-panel-close hidden aria-label="סגירת פרטיות וגילוי נאות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p>האתר מופעל על ידי יוסף אלישביץ. המילוי מרצון ואינו דורש הרשמה או פרטים מזהים. התשובות והתוצאות מחושבות בזיכרון הדפדפן, אינן נשלחות למפעיל האתר ואינן נשמרות במאגר תשובות של האתר.</p><p>האתר מתארח ב-GitHub Pages וטוען גופנים באמצעות Adobe Fonts. ספקים אלה עשויים לעבד נתוני גישה טכניים בהתאם למדיניות הפרטיות שלהם: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">GitHub <span class="external-new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>, <a href="https://www.adobe.com/privacy/policies/adobe-fonts.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Adobe <span class="external-new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>.</p><p>השיתוף מעביר קישור לשאלון ולא את התשובות או התוצאות. השאלונים נועדו להעשרה ולהתבוננות עצמית בלבד; הם אינם כלי אבחון מתוקף ואינם תחליף לייעוץ, לאבחון או לטיפול מקצועי.</p></div></details><details class="footer-info" id="accessibility-notice"><summary>נגישות</summary><div class="info-panel"><div class="info-panel-head"><h2>נגישות</h2><button type="button" class="panel-close" data-panel-close hidden aria-label="סגירת חלון הנגישות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p>האתר תוכנן בהתאם לעקרונות תקן ישראלי 5568 ברמת AA, וכולל התאמות לניווט במקלדת, לקוראי מסך ולהגדלת התצוגה.</p><p><a href="https://linktr.ee/yosefelishevits" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">לפניות ולבקשות בנושא נגישות <span class="external-new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>.</p></div></details><details class="footer-info" id="reflection-notice"><summary>קלף לשיחה</summary><div class="info-panel"><div class="info-panel-head"><h2>רגע להתבוננות</h2><button type="button" class="panel-close" data-panel-close hidden aria-label="סגירת קלף השיחה">×</button></div><div class="reflection-card"><p class="reflection-prompt" aria-live="polite">מה מעורר בי סקרנות היום?</p><button type="button" class="reflection-next" hidden>קלף נוסף</button></div></div></details></nav><span class="copyright">© כל הזכויות שמורות ליוסף אלישביץ</span></footer>
 <script>
 (function(){
  var footer=document.querySelector("footer");
@@ -326,6 +390,49 @@ footer .footer-nav{gap:0 8px}
    sequence++;active=null;panels.forEach(function(box){box.open=false});
   },true);
  });
+})();
+</script>
+<script>
+(function(){
+ "use strict";
+ var control=document.querySelector(".ambience"),toggle=document.getElementById("ambience-toggle"),volume=document.getElementById("ambience-volume"),level=control.querySelector(".ambience-level"),status=control.querySelector(".ambience-status");
+ var Audio=window.AudioContext||window.webkitAudioContext,ctx=null,gain=null,timer=null,playing=false,starting=false,revision=0,notes=[],position=0;
+ // Original, quiet, instrumental ambience synthesized locally. No files, tracking or network.
+ var chords=[[130.81,196,261.63,329.63],[110,164.81,220,261.63],[87.31,130.81,174.61,220],[98,146.83,196,246.94]];
+ function update(){toggle.setAttribute("aria-pressed",String(playing));toggle.textContent=playing?"מוזיקה: פועלת":"מוזיקה: כבויה";level.hidden=!playing}
+ function setVolume(){if(gain&&ctx)gain.gain.setTargetAtTime(Number(volume.value)/100*.16,ctx.currentTime,.06)}
+ function stop(){revision++;starting=false;playing=false;if(timer!==null){clearInterval(timer);timer=null}if(gain&&ctx){gain.gain.cancelScheduledValues(ctx.currentTime);gain.gain.setValueAtTime(0,ctx.currentTime)}notes.slice().forEach(function(n){try{n.stop()}catch(e){}});notes=[];if(ctx&&ctx.state==="running")ctx.suspend().catch(function(){});update()}
+ function phrase(){
+  if(!playing||!ctx||ctx.state!=="running")return;
+  var t=ctx.currentTime+.04,chord=chords[position++%chords.length];
+  chord.forEach(function(freq,i){
+   var o=ctx.createOscillator(),env=ctx.createGain(),at=t+i*.34;
+   o.type=i===0?"sine":"triangle";o.frequency.setValueAtTime(freq,at);
+   env.gain.setValueAtTime(0,at);env.gain.linearRampToValueAtTime(i===0?.16:.09,at+.5);env.gain.exponentialRampToValueAtTime(.0001,at+3.2);
+   o.connect(env);env.connect(gain);notes.push(o);
+   o.onended=function(){var j=notes.indexOf(o);if(j>=0)notes.splice(j,1);o.disconnect();env.disconnect()};
+   o.start(at);o.stop(at+3.3);
+  });
+ }
+ if(Audio){control.hidden=false;toggle.addEventListener("click",function(){
+  if(playing||starting){stop();return}
+  status.textContent="";starting=true;var token=++revision;
+  try{
+   if(!ctx){ctx=new Audio();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)}
+   Promise.resolve(ctx.resume()).then(function(){
+    if(token!==revision)return;
+    starting=false;if(document.hidden||ctx.state!=="running"){stop();return}
+    playing=true;setVolume();update();phrase();timer=setInterval(phrase,3400);
+   }).catch(function(){if(token===revision){stop();status.textContent="מוזיקת הרקע אינה זמינה בדפדפן זה."}});
+  }catch(e){stop();status.textContent="מוזיקת הרקע אינה זמינה בדפדפן זה."}
+ });volume.addEventListener("input",setVolume);document.addEventListener("visibilitychange",function(){if(document.hidden)stop()});window.addEventListener("pagehide",stop)}
+ var cards=document.querySelectorAll(".reflection-card");
+ cards.forEach(function(card){
+  var p=card.querySelector(".reflection-prompt"),next=card.querySelector(".reflection-next"),questions=[p.textContent,"באילו מצבים אני מרגיש אחרת?","מה הייתי רוצה להבין טוב יותר?","מה הייתי רוצה לקחת מכאן להמשך?","איזו שאלה הייתי רוצה להביא לשיחה?"];var index=0;for(var k=questions.length-1;k>1;k--){var j=1+Math.floor(Math.random()*k),swap=questions[k];questions[k]=questions[j];questions[j]=swap}
+  next.hidden=false;next.addEventListener("click",function(){index=(index+1)%questions.length;p.textContent=questions[index]});
+ });
+ var question=document.getElementById("q");
+ if(question&&window.MutationObserver){new MutationObserver(function(){if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&typeof question.animate==="function")question.animate([{opacity:.65,transform:"translateY(3px)"},{opacity:1,transform:"none"}],{duration:160,easing:"ease-out"})}).observe(question,{childList:true});}
 })();
 </script>
 </body>

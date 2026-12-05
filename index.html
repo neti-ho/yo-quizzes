@@ -121,6 +121,31 @@ footer{font-size:.875rem}
 .footer-info>summary:focus-visible,.info-panel a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(forced-colors:active){.footer-info>summary:focus-visible,.info-panel a:focus-visible{outline:2px solid Highlight}}
 footer .footer-nav{justify-content:flex-start}footer .footer-info>summary,footer .info-panel a{color:#F7F7EA}footer .info-panel{background:#0C3044;color:#F7F7EA;border-color:#C4D9DF}footer .copyright{display:block;text-align:left;margin-top:4px}
+
+/* Final visual polish: preserve the compact layout and original brand assets. */
+header{border-bottom-color:var(--cyan)}
+.hero{border-radius:18px}
+.hero::after{opacity:.29}
+.quiz{box-shadow:0 3px 14px #001f3308}
+.quiz:hover,.quiz:focus-visible{transform:none;box-shadow:0 5px 18px #001f3312}
+.symbol{border-radius:14px}
+.action{color:#001F33;min-height:44px}
+.quiz h2,.hero p,.quiz p{overflow-wrap:break-word}
+@media(max-width:600px){
+ .hero{border-radius:14px}
+ .hero::after{opacity:.15}
+ .symbol{border-radius:10px}
+ .quiz{box-shadow:none}
+ .quiz p{margin-bottom:5px}
+}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#001F33;--ink:#F7F7EA;--muted:#C4D9DF;--blue:#C9F6FF;--surface:#0C3044;--line:#426477;--soft:#17485E;color-scheme:dark}
+ header{background:#F7F7EA;padding-inline:14px;border-radius:0 0 12px 12px}
+ .hero{background:#17485E}
+ .hero::after{opacity:.17}
+ .quiz{box-shadow:none}
+ footer{border-top-color:#38B6CC}
+}
 </style>
 </head>
 <body>

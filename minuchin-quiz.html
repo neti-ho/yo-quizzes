@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-xwQnFlmztVKUnyJDmho2xW3P+zd2k6bOolaBXmfZfpU='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vyv4Qv0Z1QxbPFCzVv1aj6Rr/JyA0pm45/CTnEf9FY0=' 'sha256-xwQnFlmztVKUnyJDmho2xW3P+zd2k6bOolaBXmfZfpU=' 'sha256-7eRgV3r203CRFpcOWB3Ti8Jf9I8p55wUeXMMBuXeLxw='; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/webp" sizes="64x64" href="assets/brand-mark.webp">
@@ -239,6 +239,39 @@ button.btn{font-size:1.125rem}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media(forced-colors:active){.opt:focus-within,#q:focus,#rt:focus,#intro h1:focus{outline:2px solid Highlight}.bar i{background:Highlight}}
 
+
+/* Final visual polish: quiet hierarchy, comfortable touch targets and sharing. */
+.card{box-shadow:0 3px 14px rgba(0,31,51,.04)}
+.brand-rule{background:#38B6CC}
+#q,.opt,#rd,#rtip,.res .lab{overflow-wrap:break-word}
+#quiz .opt:last-child{margin-bottom:0}
+#quiz .quiz-progress-head{margin-bottom:10px}
+#quiz .quiz-progress-head #count{font-variant-numeric:tabular-nums}
+#result .card:last-of-type{border-inline-start:3px solid var(--brand-line)}
+#result .res .lab span:first-child{min-width:0}
+#result .res .lab span:last-child{flex-shrink:0}
+.footer-nav{flex-wrap:wrap;white-space:normal}
+.footer-nav>a,#shareBox>summary{min-height:44px}
+#shareBox .share-panel{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 18px}
+#shareBox .share-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;color:var(--ac)}
+#shareBox .share-panel-title{font-weight:700;font-size:1.125rem}
+#share-close{appearance:none;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;background:transparent;color:var(--ac);border:0;border-radius:8px;cursor:pointer;padding:0}
+#share-close svg{width:20px;height:20px}
+#share-close:hover{background:var(--ac2)}
+#share-close:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#shareBox .share-panel .share-link{min-width:0}
+#shareBox .share-panel #url{max-width:100%}
+@media(max-width:480px){
+ .clinic-header{padding-top:12px}
+ main{padding-top:14px}
+ .card{padding:18px 14px;border-radius:15px;box-shadow:none}
+ #quiz .opt{margin-bottom:8px}
+ #shareBox .share-panel{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom,0px));margin:0;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px));padding:10px 14px 16px;z-index:20}
+ #shareBox .share-panel .share{gap:10px}
+ #shareBox .share-panel .qr svg{max-width:100%;height:auto}
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .card{box-shadow:none}}
+:root[data-theme="dark"] .card{box-shadow:none}
 </style>
 </head>
 <body>
@@ -293,6 +326,10 @@ button.btn{font-size:1.125rem}
     <nav class="footer-nav" aria-label="ניווט, שיתוף ומידע על האתר"><a href="index.html">חזרה לדף הבית</a><details id="shareBox">
   <summary><span class="share-label">שיתוף</span></summary>
   <div class="share-panel">
+    <div class="share-panel-head">
+      <span class="share-panel-title">שיתוף השאלון</span>
+      <button type="button" id="share-close" aria-label="סגירת חלון השיתוף"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
     <div class="share">
     <div class="qr" id="qr" aria-hidden="true"></div>
     <div class="share-link">
@@ -369,6 +406,16 @@ $("copy").onclick=function(){
  var done=function(){$("copy-status").textContent="הקישור הועתק."};var fallback=function(){$("url").focus();$("url").select();$("copy-status").textContent="לא ניתן להעתיק אוטומטית. הקישור מסומן להעתקה ידנית."};
  try{navigator.clipboard.writeText(url).then(done,fallback)}catch(e){fallback()}
 };
+</script>
+<script>
+(function(){
+  var box=document.getElementById("shareBox");
+  var trigger=box.querySelector("summary");
+  var close=document.getElementById("share-close");
+  function dismiss(){box.open=false;trigger.focus();}
+  close.addEventListener("click",dismiss);
+  box.addEventListener("keydown",function(event){if(box.open&&event.key==="Escape"){event.preventDefault();dismiss();}});
+})();
 </script>
 </body>
 </html>

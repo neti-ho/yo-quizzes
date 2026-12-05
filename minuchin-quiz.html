@@ -647,18 +647,18 @@ header .ambience button[aria-pressed="true"]{background:#38B6CC;color:#001F33;bo
 #q:focus-visible{text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:.24em;text-decoration-thickness:2px}
 #opts .opt{isolation:isolate}
 #opts .opt.sel::after,#opts .opt:has(input:checked)::after{content:none;animation:none}
-#opts .opt.brand-ripple::after{content:"";display:block;position:absolute;pointer-events:none;z-index:-1;left:50%;top:50%;width:100%;height:auto;aspect-ratio:1;margin:0;background:#FF7F50;-webkit-mask:url("assets/brand-rings.webp") center/contain no-repeat;mask:url("assets/brand-rings.webp") center/contain no-repeat;animation:answer-rings .48s ease-out both}
+#opts .opt.brand-ripple:is(.sel,:has(input:checked))::after{content:"";display:block;position:absolute;pointer-events:none;z-index:-1;left:50%;top:50%;width:100%;height:auto;aspect-ratio:1;margin:0;background:#FF7F50;-webkit-mask:url("assets/brand-rings.webp") center/contain no-repeat;mask:url("assets/brand-rings.webp") center/contain no-repeat;animation:answer-rings .48s ease-out both}
 @keyframes answer-rings{0%{opacity:.8;transform:translate(-50%,-50%) scale(.07)}65%{opacity:.42}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
 #result .card.action-advice{border-inline-start:8px solid #38B6CC}
 @media(prefers-color-scheme:light){
  #intro,#quiz,#result .card:first-child{border-block-start:3px solid #38B6CC}
  #start:not(:disabled),#next:not(:disabled){background:#006298;color:#fff}
- #opts .opt{border-color:#8AABB3;background:#FFFCF6}
+ #opts .opt{border-color:#648590;background:#FFFCF6}
  #opts .opt.sel,#opts .opt:has(input:checked){background:#E2F5F7;border-color:#006298;box-shadow:inset -4px 0 #38B6CC}
  #result .card.action-advice{background:#EAF8FA;border-inline-start:8px solid #FF7F50}
 }
-@media(forced-colors:active){#q:focus-visible{text-decoration-color:Highlight}#opts .opt.brand-ripple::after{content:none}#result .card.action-advice{border-inline-start-color:Highlight}}
-@media(prefers-reduced-motion:reduce){#opts .opt.brand-ripple::after{content:none;animation:none!important}}
+@media(forced-colors:active){#q:focus-visible{text-decoration-color:Highlight}#opts .opt.brand-ripple:is(.sel,:has(input:checked))::after{content:none}#result .card.action-advice{border-inline-start-color:Highlight}}
+@media(prefers-reduced-motion:reduce){#opts .opt.brand-ripple:is(.sel,:has(input:checked))::after{content:none;animation:none!important}}
 
 </style>
 </head>

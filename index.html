@@ -2,11 +2,12 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 <link rel="icon" type="image/webp" sizes="64x64" href="assets/brand-mark.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <title>שאלונים להתבוננות עצמית | יוסף אלישביץ</title>
 <link rel="stylesheet" href="https://use.typekit.net/ebb4fin.css" referrerpolicy="no-referrer">
 <style>
@@ -146,6 +147,18 @@ header{border-bottom-color:var(--cyan)}
  .quiz{box-shadow:none}
  footer{border-top-color:#38B6CC}
 }
+
+/* Cross-browser resilience: keep zoom, wrap fallback fonts, protect safe areas. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:0;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+button,input,summary,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus,summary:focus,a:focus,input:focus{outline:2px solid currentColor;outline-offset:3px}
+@supports selector(:focus-visible){button:focus:not(:focus-visible),summary:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none}}
+[hidden]{display:none!important}
+
+.shell,.grid,.quiz,.footer-nav,.info-panel{min-width:0}
+.quiz h2,.quiz p,.hero p,.info-panel,.note{overflow-wrap:anywhere}
+@media(max-width:600px){footer{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>

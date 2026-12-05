@@ -104,6 +104,36 @@ async function openPage(context,base,file) {
       }
       await context.close();
     }
+    // A representative large Android phone viewport, with the external fonts deliberately blocked.
+    const mobile=await browser.newContext({viewport:{width:412,height:780},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
+    for(const file of pages){
+      const {page,problems,unexpected}=await openPage(mobile,base,file);
+      await width(page,file+" mobile intro");
+      assert(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+2),file+" mobile intro should fit");
+      await page.locator("#accessibility-notice summary").click();
+      await page.waitForFunction(()=>document.activeElement===document.querySelector("#accessibility-notice h2"));
+      assert(await page.locator("#accessibility-notice .info-panel").evaluate(el=>el.getBoundingClientRect().top<innerHeight&&el.getBoundingClientRect().bottom>0));
+      await page.locator("#accessibility-notice .panel-close").click();
+      await page.waitForFunction(()=>!document.querySelector("#accessibility-notice").open&&document.activeElement===document.querySelector("#accessibility-notice summary"));
+      await page.waitForFunction(()=>Math.abs(document.querySelector("footer").getBoundingClientRect().bottom-innerHeight)<=3);
+      await page.locator("#privacy-notice summary").click();
+      await page.waitForFunction(()=>document.activeElement===document.querySelector("#privacy-notice h2"));
+      await page.locator("#privacy-notice h2").click();
+      await page.waitForFunction(()=>!document.querySelector("#privacy-notice").open);
+      if(file!=="index.html"){
+        await page.locator("#shareBox summary").click();
+        await page.waitForFunction(()=>document.activeElement===document.querySelector(".share-panel-title"));
+        await page.locator("#share-close").click();
+        await page.waitForFunction(()=>!document.querySelector("#shareBox").open);
+        await page.locator("#start").click();
+        await width(page,file+" mobile question");
+        assert(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+2),file+" mobile first question should fit");
+      }
+      assert.deepEqual(problems,[],file+" mobile JS/CSP errors");
+      assert.deepEqual(unexpected,[],file+" mobile unexpected external request");
+      await page.close();
+    }
+    await mobile.close();
     const fallback=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:720}});
     for(const file of pages.slice(1)){
       const page=await fallback.newPage();

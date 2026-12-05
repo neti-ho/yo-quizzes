@@ -62,6 +62,12 @@ async function openPage(context,base,file) {
         assert(await page.locator("#accessibility-notice .info-panel").isVisible());
         await width(page,file+" disclosure");
         await scan(page,file+" "+scheme+" disclosure");
+        const contact=page.locator("#accessibility-notice a");
+        assert.equal(await contact.getAttribute("target"),"_blank");
+        assert.equal(await contact.getAttribute("rel"),"noopener noreferrer");
+        assert.equal(await contact.getAttribute("referrerpolicy"),"no-referrer");
+        assert.equal(await contact.evaluate(el=>getComputedStyle(el).fontWeight),"400");
+        assert.equal(await contact.getAttribute("href"),"https://linktr.ee/yosefelishevits");
         await page.locator("#accessibility-notice summary").click();
         if(file!=="index.html"){
           assert(await page.locator("#start").isEnabled());
@@ -80,6 +86,22 @@ async function openPage(context,base,file) {
           await page.keyboard.press("Space");
           assert(await page.locator("#opts input").first().isChecked());
           await scan(page,file+" "+scheme+" question");
+          // Open the external contact destination in a stubbed new tab; no request reaches Linktree.
+          const destination="https://linktr.ee/yosefelishevits";
+          await context.route(destination,route=>route.fulfill({contentType:"text/html",body:"<html><body>Contact test stub</body></html>"}));
+          await page.locator("#accessibility-notice summary").click();
+          const popupPromise=page.waitForEvent("popup");
+          await page.locator("#accessibility-notice a").click();
+          const popup=await popupPromise;
+          await popup.waitForLoadState("domcontentloaded");
+          assert.equal(popup.url(),destination);
+          assert(await popup.evaluate(()=>window.opener===null));
+          await popup.close();
+          await context.unroute(destination);
+          assert(await page.locator("#quiz").isVisible());
+          assert(await page.locator("#opts input").first().isChecked());
+          await page.locator("#accessibility-notice .panel-close").click();
+          await page.waitForFunction(()=>!document.querySelector("#accessibility-notice").open);
           await page.locator("#next").click();
           await page.locator("#back").click();
           assert(await page.locator("#opts input").first().isChecked());
@@ -105,6 +127,8 @@ async function openPage(context,base,file) {
           await page.locator("#start").click();
           for(let i=0;i<10;i++){assert(await page.locator("#next").isHidden());await page.waitForFunction(()=>Date.now()>=window.advanceLock);await page.locator("#opts button").first().click();}
           assert(await page.locator("#result").isVisible());
+          await page.locator(".result-home").click();
+          await page.waitForURL(base+"/index.html");
         }
         assert.deepEqual(problems,[],file+" JS/CSP errors");
         assert.deepEqual(unexpected,[],file+" unexpected external request");
@@ -142,6 +166,30 @@ async function openPage(context,base,file) {
       await page.close();
     }
     await mobile.close();
+    // Desktop and landscape reflow, including keyboard focus in forced-colors mode.
+    for(const viewport of [{width:1280,height:800},{width:780,height:412}]){
+      const view=await browser.newContext({viewport,colorScheme:"light",forcedColors:"active",reducedMotion:"reduce"});
+      for(const file of pages){
+        const {page,problems,unexpected}=await openPage(view,base,file);
+        await width(page,file+" "+viewport.width+" forced colors");
+        await page.keyboard.press("Tab");
+        assert.equal(await page.evaluate(()=>document.activeElement.className),"skip-link");
+        await page.locator("#accessibility-notice summary").click();
+        await width(page,file+" disclosure "+viewport.width);
+        await page.locator("#accessibility-notice .panel-close").click();
+        await page.waitForFunction(()=>!document.querySelector("#accessibility-notice").open);
+        if(file!=="index.html"){
+          await page.locator("#start").click();
+          await page.locator("#opts input").first().check();
+          await width(page,file+" question "+viewport.width);
+          assert(await page.locator("#next").isEnabled());
+        }
+        assert.deepEqual(problems,[],file+" layout JS/CSP errors");
+        assert.deepEqual(unexpected,[],file+" layout unexpected external request");
+        await page.close();
+      }
+      await view.close();
+    }
     const fallback=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:720}});
     for(const file of pages.slice(1)){
       const page=await fallback.newPage();
